@@ -24,7 +24,9 @@
   }
 
   async function chamar(caminho, opcoes) {
-    const resposta = await fetch(API + caminho, Object.assign({}, opcoes, {
+    // cache: "no-store" evita que o navegador reaproveite uma resposta antiga do GitHub
+    // (a API guarda respostas por 60 s, o que fazia o segundo "Salvar" falhar).
+    const resposta = await fetch(API + caminho, Object.assign({ cache: "no-store" }, opcoes, {
       headers: Object.assign({
         Authorization: "Bearer " + token(),
         Accept: "application/vnd.github+json",
@@ -83,8 +85,6 @@
      * aoProgredir(n, total): chamado a cada arquivo enviado.
      */
     async publicar(arquivos, mensagem, aoProgredir) {
-      const ref = await chamar("/git/ref/heads/" + RAMO, {});
-      const commitAtual = await chamar("/git/commits/" + ref.object.sha, {});
       const itens = [];
       let feitos = 0;
       for (const arquivo of arquivos) {
@@ -94,10 +94,20 @@
         feitos += 1;
         if (aoProgredir) aoProgredir(feitos, arquivos.length);
       }
-      const arvore = await chamar("/git/trees", { method: "POST", body: JSON.stringify({ base_tree: commitAtual.tree.sha, tree: itens }) });
-      const novo = await chamar("/git/commits", { method: "POST", body: JSON.stringify({ message: mensagem, tree: arvore.sha, parents: [ref.object.sha] }) });
-      await chamar("/git/refs/heads/" + RAMO, { method: "PATCH", body: JSON.stringify({ sha: novo.sha }) });
-      return novo.sha;
+      // Se outra gravação entrou no meio (erro 422 "not a fast forward"), lê de novo e tenta outra vez.
+      for (let tentativa = 1; ; tentativa++) {
+        const ref = await chamar("/git/ref/heads/" + RAMO, {});
+        const commitAtual = await chamar("/git/commits/" + ref.object.sha, {});
+        const arvore = await chamar("/git/trees", { method: "POST", body: JSON.stringify({ base_tree: commitAtual.tree.sha, tree: itens }) });
+        const novo = await chamar("/git/commits", { method: "POST", body: JSON.stringify({ message: mensagem, tree: arvore.sha, parents: [ref.object.sha] }) });
+        try {
+          await chamar("/git/refs/heads/" + RAMO, { method: "PATCH", body: JSON.stringify({ sha: novo.sha }) });
+          return novo.sha;
+        } catch (erro) {
+          if (erro.status !== 422 || tentativa >= 3) throw erro;
+          await new Promise((r) => setTimeout(r, 1500 * tentativa));
+        }
+      }
     }
   };
 })();

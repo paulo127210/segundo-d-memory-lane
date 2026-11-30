@@ -23,7 +23,7 @@ img/enviados/     fotos e vídeos enviados pelo site
 2. No site, clique em **Editar**, digite a senha e clique em **🔑 Conectar GitHub**. Cole o token e clique em **Conectar**. Isso é feito uma vez por navegador.
 3. Edite o que quiser (textos, fotos, vídeos nos álbuns) e clique em **Salvar e concluir**. O site grava tudo num commit só, e em cerca de 1 minuto a Vercel publica para todo mundo.
 
-Ao conectar, o site testa se o token consegue gravar. Se aparecer erro, o token foi criado sem a permissão **Contents: Read and write** ou sem marcar o repositório: crie outro.
+Se duas gravações acontecerem quase juntas, o site tenta de novo sozinho (até 3 vezes). Ao conectar, o site testa se o token consegue gravar. Se aparecer erro, o token foi criado sem a permissão **Contents: Read and write** ou sem marcar o repositório: crie outro.
 
 Se clicar em **Salvar e concluir** sem o GitHub conectado, o site pede o token antes. Cancelando, as alterações ficam só naquele navegador (aviso no topo da página). Fotos que tinham ficado só no navegador são transformadas em arquivos na pasta `img/enviados` no próximo salvamento com o GitHub conectado.
 
