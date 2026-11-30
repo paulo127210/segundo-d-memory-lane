@@ -3,16 +3,18 @@
  * Lógica do site: exibe o conteúdo e permite editar tudo pelo próprio site
  * (textos, fotos, vídeos, itens).
  *
- * Com a nuvem ligada (js/nuvem.js + Supabase), o conteúdo publicado vem do banco,
- * "Salvar e concluir" publica para todo mundo e as fotos e vídeos vão para o
- * armazenamento da nuvem. Sem a nuvem, vale o data/dados.js e as alterações
- * ficam só no navegador (rascunho), como antes.
+ * Com o GitHub conectado (js/github.js), "Salvar e concluir" grava o
+ * data/dados.js e as fotos e vídeos novos direto no repositório, e a Vercel
+ * publica para todo mundo. Sem o GitHub conectado, as alterações ficam só
+ * no navegador (rascunho) e podem ser exportadas com "Baixar dados".
  */
 (function () {
   "use strict";
 
   const CONFIG = window.CONFIG || {};
-  const Nuvem = window.Nuvem || { ativo: false, usuario: () => null, ouvir: () => {} };
+  const GitHub = window.GitHub || { temToken: () => false };
+  const DOMINIO = (CONFIG.DOMINIO_EMAIL || "escola.pr.gov.br").toLowerCase();
+  const CHAVE_EMAIL = "segundoD.email";
   const CHAVE_SESSAO = "segundoD.logado";
   const LISTAS = ["galeria", "linhaDoTempo", "turma", "frases", "albuns"];
 
@@ -23,6 +25,9 @@
   let alterado = false;
   let destinoImagem = null; // função que recebe as mídias escolhidas: [{ src, tipo }]
   let aceitaVideo = false;
+  // Fotos e vídeos escolhidos que ainda vão para o GitHub no próximo "Salvar": caminho -> Blob
+  const pendentes = new Map();
+  const previas = new Map(); // caminho -> endereço temporário para mostrar antes de publicar
 
   /* ---------- Utilidades ---------- */
 
@@ -74,6 +79,7 @@
   }
 
   function fonteImagem(src) {
+    if (src && previas.has(src)) return previas.get(src);
     return src ? src : imagemVazia(editando ? "Clique para escolher uma foto" : "Foto em breve");
   }
 
@@ -248,7 +254,7 @@
         const capa = album.fotos.find((f) => f.src && !ehVideo(f));
         const adicionarFotos = el("button", {
           type: "button",
-          texto: Nuvem.ativo ? "+ Fotos e vídeos" : "+ Fotos",
+          texto: "+ Fotos e vídeos",
           onclick: (evento) => {
             evento.stopPropagation();
             escolherImagens(true, (midias) => {
@@ -423,13 +429,20 @@
 
   const entradaImagem = document.getElementById("arquivo-imagem");
 
-  function naNuvem() {
-    return Nuvem.ativo && !!Nuvem.usuario();
+  function comGitHub() {
+    return !!GitHub.temToken();
+  }
+
+  function guardarPendente(blob, pasta, ext) {
+    const caminho = "img/enviados/" + pasta + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) + "." + ext;
+    pendentes.set(caminho, blob);
+    previas.set(caminho, URL.createObjectURL(blob));
+    return caminho;
   }
 
   function escolherImagens(varias, callback, permitirVideo) {
     destinoImagem = callback;
-    aceitaVideo = !!permitirVideo && naNuvem();
+    aceitaVideo = !!permitirVideo;
     entradaImagem.multiple = varias;
     entradaImagem.accept = aceitaVideo ? "image/*,video/*" : "image/*";
     entradaImagem.value = "";
@@ -451,25 +464,30 @@
     if (!arquivos.length || !destinoImagem) return;
     const destino = destinoImagem;
     const limiteVideo = (CONFIG.VIDEO_MAX_MB || 50) * 1024 * 1024;
-    const nuvem = naNuvem();
-    mostrarMensagem((nuvem ? "Enviando " : "Preparando ") + arquivos.length + (arquivos.length === 1 ? " arquivo..." : " arquivos..."));
+    const github = comGitHub();
+    mostrarMensagem("Preparando " + arquivos.length + (arquivos.length === 1 ? " arquivo..." : " arquivos..."));
     const midias = [];
     let falhas = 0;
     for (const arquivo of arquivos) {
       try {
         if (arquivo.type.startsWith("video/")) {
+          if (!github) {
+            falhas += 1;
+            mostrarMensagem("Para colocar vídeos, conecte o GitHub primeiro (botão Conectar GitHub).");
+            continue;
+          }
           if (arquivo.size > limiteVideo) {
             falhas += 1;
             mostrarMensagem("O vídeo " + arquivo.name + " passa de " + (CONFIG.VIDEO_MAX_MB || 50) + " MB. Corte ou diminua o vídeo e tente de novo.");
             continue;
           }
-          midias.push({ src: await Nuvem.enviarArquivo(arquivo, "videos"), tipo: "video" });
+          const ext = ((/\.([a-z0-9]{2,4})$/i.exec(arquivo.name) || [])[1] || "mp4").toLowerCase();
+          midias.push({ src: guardarPendente(arquivo, "video", ext), tipo: "video" });
         } else {
           const reduzida = await reduzirImagem(arquivo);
-          const src = nuvem ? await Nuvem.enviarArquivo(dataUrlParaBlob(reduzida), "fotos") : reduzida;
+          const src = github ? guardarPendente(dataUrlParaBlob(reduzida), "foto", "jpg") : reduzida;
           midias.push({ src: src, tipo: "foto" });
         }
-        if (nuvem) mostrarMensagem("Enviado " + midias.length + " de " + arquivos.length + "...");
       } catch (erro) {
         console.error(erro);
         falhas += 1;
@@ -477,7 +495,7 @@
     }
     destinoImagem = null;
     if (midias.length) destino(midias);
-    if (falhas && !midias.length) mostrarMensagem("Não consegui enviar. Confira a internet e tente de novo (fotos JPG ou PNG, vídeos MP4).");
+    if (falhas && !midias.length) return;
     else if (falhas) mostrarMensagem(midias.length + " enviados e " + falhas + " com problema. Lembre de salvar.");
     else mostrarMensagem((midias.length === 1 ? "Arquivo adicionado." : midias.length + " arquivos adicionados.") + " Lembre de salvar.");
   });
@@ -529,7 +547,7 @@
       if (ehVideo(foto)) {
         img.hidden = true;
         video.hidden = false;
-        video.src = foto.src;
+        video.src = fonteImagem(foto.src);
       } else {
         video.hidden = true;
         video.removeAttribute("src");
@@ -698,29 +716,39 @@
       if (sessionStorage.getItem(CHAVE_SESSAO) === "1") entrarEdicao();
       else pedirLogin();
     };
-    // Com a nuvem ligada, só quem entrou com o e-mail da escola pode publicar.
-    if (Nuvem.ativo && !Nuvem.usuario()) {
-      abrirLoginEscola("Para editar e publicar, entre primeiro com o seu e-mail @" + Nuvem.dominio + ".", seguir);
-      return;
-    }
     seguir();
   });
 
   document.getElementById("btn-salvar").addEventListener("click", async () => {
     if (document.activeElement && document.activeElement.isContentEditable) document.activeElement.blur();
-    if (naNuvem()) {
+    if (comGitHub()) {
       try {
-        mostrarMensagem("Publicando...");
-        await Nuvem.publicar(dados);
+        // Só sobem as fotos e vídeos que continuam sendo usados no conteúdo.
+        const json = JSON.stringify(dados);
+        const usados = Array.from(pendentes.entries()).filter(([caminho]) => json.includes(caminho));
+        const arquivos = usados.map(([caminho, blob]) => ({ caminho: caminho, blob: blob }));
+        arquivos.push({ caminho: "data/dados.js", texto: textoDadosJs() });
+        mostrarMensagem("Gravando no GitHub...");
+        await GitHub.publicar(arquivos, "Atualização do caderno pelo site", (n, total) => {
+          if (total > 1) mostrarMensagem("Gravando no GitHub: " + n + " de " + total + "...");
+        });
+        pendentes.clear();
         try { await banco.apagar(); } catch (e) { /* sem rascunho */ }
         alterado = false;
         sairEdicao();
         mostrarAvisoRascunho(false);
-        mostrarMensagem("Publicado! Todo mundo já vê as alterações.");
+        mostrarMensagem("Salvo no GitHub! Em cerca de 1 minuto todo mundo vê as alterações.");
         return;
       } catch (erro) {
         console.error(erro);
-        mostrarMensagem("Não consegui publicar agora. Guardei neste navegador; tente salvar de novo daqui a pouco.");
+        const semAcesso = erro && (erro.status === 401 || erro.status === 403 || erro.status === 404);
+        mostrarMensagem(semAcesso
+          ? "O GitHub recusou o token. Use Conectar GitHub e cole um token novo. Guardei neste navegador por enquanto."
+          : "Não consegui gravar no GitHub agora. Guardei neste navegador; tente salvar de novo.");
+        if (pendentes.size) {
+          // Fotos ainda não enviadas só existem nesta página: mantém a edição aberta para tentar de novo.
+          return;
+        }
       }
     }
     try {
@@ -743,13 +771,14 @@
     sairEdicao();
   });
 
-  document.getElementById("btn-baixar").addEventListener("click", () => {
-    const conteudo =
-      "/*\n * Conteúdo do site. Este arquivo é gerado pelo botão \"Baixar dados\"\n" +
-      " * no modo de edição. Para publicar uma alteração, substitua este arquivo\n" +
-      " * pelo que você baixou e envie para o GitHub.\n */\n" +
+  function textoDadosJs() {
+    return "/*\n * Conteúdo do site. Este arquivo é gravado pelo botão \"Salvar e concluir\"\n" +
+      " * (com o GitHub conectado) ou gerado pelo \"Baixar dados\" no modo de edição.\n */\n" +
       "window.DADOS = " + JSON.stringify(dados, null, 2) + ";\n";
-    const blob = new Blob([conteudo], { type: "text/javascript" });
+  }
+
+  document.getElementById("btn-baixar").addEventListener("click", () => {
+    const blob = new Blob([textoDadosJs()], { type: "text/javascript" });
     const link = el("a", { href: URL.createObjectURL(blob), download: "dados.js" });
     document.body.appendChild(link);
     link.click();
@@ -811,112 +840,61 @@
     document.getElementById("aviso-rascunho").hidden = !mostrar;
   }
 
-  /* ---------- Conta da escola (login @escola) e cartinha ---------- */
+  /* ---------- Entrada com o e-mail da escola e cartinha ---------- */
+  // O site é só de arquivos (GitHub + Vercel), então a entrada confere o domínio
+  // do e-mail mas não manda código: é uma identificação, não uma senha.
 
   const janelaEscola = document.getElementById("login-escola");
   const janelaCartinha = document.getElementById("cartinha");
-  const botaoConta = el("button", { type: "button", classe: "conta-botao", hidden: "" });
+  const botaoConta = el("button", { type: "button", classe: "conta-botao" });
   const topo = document.querySelector(".topo");
-  if (topo && Nuvem.ativo) topo.appendChild(botaoConta);
-  let depoisDoLogin = null;
-  let emailPendente = "";
+  if (topo && janelaEscola) topo.appendChild(botaoConta);
+
+  function emailValido(email) {
+    return new RegExp("^[^@\\s]+@" + DOMINIO.replace(/\./g, "\\.") + "$", "i").test((email || "").trim());
+  }
+
+  function emailAtual() {
+    try { return localStorage.getItem(CHAVE_EMAIL) || ""; } catch (e) { return ""; }
+  }
 
   function atualizarConta() {
-    if (!Nuvem.ativo) return;
-    const usuario = Nuvem.usuario();
-    botaoConta.hidden = false;
-    botaoConta.textContent = usuario ? "Sair" : "Entrar";
-    botaoConta.title = usuario ? "Conectado como " + usuario.email : "Entrar com o e-mail da escola";
+    const email = emailAtual();
+    botaoConta.textContent = email ? "Sair" : "Entrar";
+    botaoConta.title = email ? "Você entrou como " + email : "Entrar com o e-mail da escola";
     botaoConta.setAttribute("aria-label", botaoConta.title);
   }
 
-  botaoConta.addEventListener("click", async () => {
-    if (Nuvem.usuario()) {
-      if (editando && alterado && !window.confirm("Sair da conta sem salvar as alterações?")) return;
-      if (editando) {
-        dados = copiaAntesDeEditar || dados;
-        alterado = false;
-        sessionStorage.removeItem(CHAVE_SESSAO);
-        sairEdicao();
-      }
-      await Nuvem.sair();
+  botaoConta.addEventListener("click", () => {
+    if (emailAtual()) {
+      try { localStorage.removeItem(CHAVE_EMAIL); } catch (e) { /* sem armazenamento */ }
       atualizarConta();
-      mostrarMensagem("Você saiu da conta.");
-    } else {
-      abrirLoginEscola("", null);
+      mostrarMensagem("Você saiu.");
+      return;
     }
-  });
-
-  function passoLogin(numero) {
-    janelaEscola.querySelector('[data-passo="1"]').hidden = numero !== 1;
-    janelaEscola.querySelector('[data-passo="2"]').hidden = numero !== 2;
-    janelaEscola.querySelector(".erro").hidden = true;
-  }
-
-  function erroEscola(texto) {
     const erro = janelaEscola.querySelector(".erro");
-    erro.textContent = texto;
-    erro.hidden = false;
-  }
-
-  function abrirLoginEscola(motivo, depois) {
-    if (!janelaEscola) return;
-    depoisDoLogin = depois;
-    janelaEscola.querySelector(".motivo").textContent = motivo || "Entre com o e-mail @" + Nuvem.dominio + " que a escola te deu.";
-    document.getElementById("email-escola").value = emailPendente;
-    document.getElementById("codigo-escola").value = "";
-    passoLogin(1);
+    erro.hidden = true;
+    document.getElementById("email-escola").value = "";
     janelaEscola.showModal();
     document.getElementById("email-escola").focus();
-  }
+  });
 
   if (janelaEscola) {
-    janelaEscola.querySelector('[data-passo="1"]').addEventListener("submit", async (evento) => {
+    janelaEscola.querySelector("form").addEventListener("submit", (evento) => {
       evento.preventDefault();
       const email = document.getElementById("email-escola").value.trim().toLowerCase();
-      if (!Nuvem.emailValido(email)) {
-        erroEscola("Use o seu e-mail @" + Nuvem.dominio + ".");
+      const erro = janelaEscola.querySelector(".erro");
+      if (!emailValido(email)) {
+        erro.textContent = "Use o seu e-mail @" + DOMINIO + ".";
+        erro.hidden = false;
         return;
       }
-      const botao = evento.target.querySelector("button[type=submit]");
-      botao.disabled = true;
-      try {
-        await Nuvem.pedirCodigo(email);
-        emailPendente = email;
-        janelaEscola.querySelector(".email-enviado").textContent = email;
-        passoLogin(2);
-        document.getElementById("codigo-escola").focus();
-      } catch (erro) {
-        console.error(erro);
-        const muitos = /rate|limit|seconds/i.test(String(erro && erro.message));
-        erroEscola(muitos ? "Muitos pedidos seguidos. Espere um minuto e tente de novo." : "Não consegui mandar o código. Confira o e-mail e a internet.");
-      } finally {
-        botao.disabled = false;
-      }
+      try { localStorage.setItem(CHAVE_EMAIL, email); } catch (e) { /* sem armazenamento */ }
+      janelaEscola.close();
+      atualizarConta();
+      abrirCartinha(); // logo depois de entrar, aparece a cartinha
     });
-
-    janelaEscola.querySelector('[data-passo="2"]').addEventListener("submit", async (evento) => {
-      evento.preventDefault();
-      const codigo = document.getElementById("codigo-escola").value.replace(/\D/g, "");
-      if (codigo.length < 6) {
-        erroEscola("Digite o código que chegou no seu e-mail.");
-        return;
-      }
-      const botao = evento.target.querySelector("button[type=submit]");
-      botao.disabled = true;
-      try {
-        await Nuvem.confirmarCodigo(emailPendente, codigo);
-        janelaEscola.close();
-      } catch (erro) {
-        console.error(erro);
-        erroEscola("Código errado ou vencido. Confira ou peça um novo.");
-      } finally {
-        botao.disabled = false;
-      }
-    });
-
     janelaEscola.querySelectorAll("[data-fechar]").forEach((b) => b.addEventListener("click", () => janelaEscola.close()));
-    janelaEscola.querySelector("[data-voltar]").addEventListener("click", () => passoLogin(1));
   }
 
   function abrirCartinha() {
@@ -929,36 +907,53 @@
   if (janelaCartinha) {
     janelaCartinha.querySelector("[data-fechar]").addEventListener("click", () => janelaCartinha.close());
     const botaoVerCartinha = document.getElementById("btn-cartinha");
-    if (botaoVerCartinha) {
-      botaoVerCartinha.hidden = !Nuvem.ativo;
-      botaoVerCartinha.addEventListener("click", abrirCartinha);
-    }
+    if (botaoVerCartinha) botaoVerCartinha.addEventListener("click", abrirCartinha);
   }
 
-  // Logo depois de entrar com o e-mail da escola, aparece a cartinha (uma vez por login).
-  Nuvem.ouvir((evento, usuario) => {
-    atualizarConta();
-    if (evento === "DOMINIO_INVALIDO") {
-      mostrarMensagem("Só dá para entrar com e-mail @" + Nuvem.dominio + ".");
-      return;
-    }
-    if (evento !== "SIGNED_IN" || !usuario) return;
-    const chave = "segundoD.cartinha." + usuario.id + "." + (usuario.last_sign_in_at || "");
-    let jaViu = false;
-    try { jaViu = localStorage.getItem(chave) === "1"; localStorage.setItem(chave, "1"); } catch (e) { /* sem armazenamento */ }
-    if (depoisDoLogin) {
-      const seguir = depoisDoLogin;
-      depoisDoLogin = null;
-      if (!jaViu) {
-        abrirCartinha();
-        janelaCartinha.addEventListener("close", seguir, { once: true });
-      } else {
-        seguir();
+  /* ---------- Conectar o GitHub (só para quem edita) ---------- */
+
+  const janelaGitHub = document.getElementById("janela-github");
+  const botaoGitHub = document.getElementById("btn-github");
+
+  function atualizarBotaoGitHub() {
+    if (botaoGitHub) botaoGitHub.textContent = comGitHub() ? "✓ GitHub conectado" : "🔑 Conectar GitHub";
+  }
+
+  if (janelaGitHub && botaoGitHub) {
+    atualizarBotaoGitHub();
+    botaoGitHub.addEventListener("click", () => {
+      janelaGitHub.querySelector(".erro").hidden = true;
+      document.getElementById("token-github").value = "";
+      janelaGitHub.querySelector("[data-esquecer]").hidden = !comGitHub();
+      janelaGitHub.showModal();
+    });
+    janelaGitHub.querySelector("form").addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      const valor = document.getElementById("token-github").value.trim();
+      const erro = janelaGitHub.querySelector(".erro");
+      if (!valor) return;
+      GitHub.salvarToken(valor);
+      try {
+        await GitHub.testar();
+        janelaGitHub.close();
+        atualizarBotaoGitHub();
+        mostrarMensagem("GitHub conectado. Agora o Salvar e concluir grava direto no site.");
+      } catch (e) {
+        console.error(e);
+        GitHub.esquecerToken();
+        atualizarBotaoGitHub();
+        erro.textContent = "Esse token não tem permissão para gravar em " + GitHub.repo + ".";
+        erro.hidden = false;
       }
-      return;
-    }
-    if (!jaViu) abrirCartinha();
-  });
+    });
+    janelaGitHub.querySelector("[data-fechar]").addEventListener("click", () => janelaGitHub.close());
+    janelaGitHub.querySelector("[data-esquecer]").addEventListener("click", () => {
+      GitHub.esquecerToken();
+      atualizarBotaoGitHub();
+      janelaGitHub.close();
+      mostrarMensagem("Token removido deste navegador.");
+    });
+  }
 
   /* ---------- Menu ---------- */
 
@@ -993,24 +988,7 @@
 
   async function iniciar() {
     desenharTudo();
-    if (Nuvem.ativo) {
-      try {
-        await Nuvem.carregarSessao();
-      } catch (erro) {
-        console.warn("Sessão indisponível:", erro);
-      }
-      atualizarConta();
-      try {
-        const publicado = await Nuvem.carregarConteudo();
-        if (publicado && !editando) {
-          dados = publicado.dados;
-          desenharTudo();
-        }
-        return; // com a nuvem, o que vale é o conteúdo publicado
-      } catch (erro) {
-        console.warn("Nuvem indisponível, usando os dados do site:", erro);
-      }
-    }
+    atualizarConta();
     try {
       const rascunho = await banco.ler();
       // Rascunhos antigos (sem versão) ou feitos sobre outra versão publicada são descartados,

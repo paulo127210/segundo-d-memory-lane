@@ -13,14 +13,13 @@
  * então quem não tem acesso ao repositório não consegue mudar o site publicado.
  */
 window.CONFIG = {
-  // Nuvem (Supabase): guarda o conteúdo publicado, as fotos e os vídeos
-  // e faz o login com o e-mail da escola. Se ficar vazio, o site funciona
-  // como antes (alterações salvas só no navegador).
-  SUPABASE_URL: "",
-  SUPABASE_CHAVE: "",
-  // Só e-mails deste domínio conseguem entrar.
+  // Repositório onde o botão "Salvar e concluir" grava as alterações
+  // (precisa do token do GitHub colado no modo de edição, botão "Conectar GitHub").
+  GITHUB_REPO: "paulo127210/segundo-d-memory-lane",
+  GITHUB_BRANCH: "main",
+  // Só e-mails deste domínio conseguem entrar e ver a cartinha.
   DOMINIO_EMAIL: "escola.pr.gov.br",
-  // Tamanho máximo de vídeo enviado pelo site (o plano grátis do Supabase aceita até 50 MB).
+  // Tamanho máximo de vídeo enviado pelo site (o GitHub recusa arquivos acima de 100 MB).
   VIDEO_MAX_MB: 50,
 
   SENHA_HASH: "18f76ac3feea41a5d5295294ef6524fc6ca3532214d8dc59ddc91cbebc27c99f",

@@ -14,7 +14,7 @@
   <a class="pular" href="#albuns">Pular para o conteúdo</a>
 
   <div id="aviso-rascunho" class="aviso" hidden>
-    Você está vendo alterações salvas só neste navegador. Para que todos vejam, entre com o e-mail da escola, clique em <strong>Editar</strong> e depois em <strong>Salvar e concluir</strong>.
+    Você está vendo alterações salvas só neste navegador. Para que todos vejam, clique em <strong>Editar</strong>, use <strong>Conectar GitHub</strong> e depois <strong>Salvar e concluir</strong>.
   </div>
 
   <header class="topo">
@@ -55,7 +55,8 @@
     <button id="btn-editar" class="barra-principal">✎ Editar</button>
     <div class="barra-edicao" hidden>
       <button id="btn-salvar" class="barra-principal">💾 Salvar e concluir</button>
-      <button id="btn-cartinha" hidden>✉ Cartinha</button>
+      <button id="btn-cartinha">✉ Cartinha</button>
+      <button id="btn-github">🔑 Conectar GitHub</button>
       <button id="btn-baixar">Baixar dados</button>
       <button id="btn-carregar">Carregar dados</button>
       <button id="btn-descartar">Descartar rascunho</button>
@@ -80,29 +81,35 @@
     </form>
   </dialog>
 
-  <!-- Login com o e-mail da escola -->
+  <!-- Entrada com o e-mail da escola -->
   <dialog id="login-escola" class="janela">
-    <form data-passo="1">
-      <h2>Entrar com o e-mail da escola</h2>
-      <p class="motivo"></p>
+    <form>
+      <h2>Entrar</h2>
+      <p>Digite o seu e-mail @escola.pr.gov.br.</p>
       <label for="email-escola">E-mail</label>
       <input type="email" id="email-escola" autocomplete="email" placeholder="nome.sobrenome@escola.pr.gov.br" required>
+      <p class="erro" hidden></p>
       <div class="janela-acoes">
         <button type="button" data-fechar>Cancelar</button>
-        <button type="submit" class="primario">Receber código</button>
-      </div>
-    </form>
-    <form data-passo="2" hidden>
-      <h2>Confira o seu e-mail</h2>
-      <p>Mandamos um código para <strong class="email-enviado"></strong>. Digite abaixo ou toque no link que veio no e-mail.</p>
-      <label for="codigo-escola">Código</label>
-      <input type="text" id="codigo-escola" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required>
-      <div class="janela-acoes">
-        <button type="button" data-voltar>Trocar e-mail</button>
         <button type="submit" class="primario">Entrar</button>
       </div>
     </form>
-    <p class="erro" hidden></p>
+  </dialog>
+
+  <!-- Conectar o GitHub (só para quem edita o site) -->
+  <dialog id="janela-github" class="janela">
+    <form>
+      <h2>Conectar GitHub</h2>
+      <p>Cole o token do GitHub para que o <strong>Salvar e concluir</strong> grave as alterações, as fotos e os vídeos direto no site. O token fica guardado só neste navegador.</p>
+      <label for="token-github">Token</label>
+      <input type="password" id="token-github" autocomplete="off" spellcheck="false" required>
+      <p class="erro" hidden></p>
+      <div class="janela-acoes">
+        <button type="button" data-esquecer hidden>Desconectar</button>
+        <button type="button" data-fechar>Cancelar</button>
+        <button type="submit" class="primario">Conectar</button>
+      </div>
+    </form>
   </dialog>
 
   <!-- Cartinha que aparece logo depois do login -->
@@ -131,8 +138,7 @@
   <div id="mensagem" class="mensagem" role="status" aria-live="polite"></div>
 
   <script src="js/config.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-  <script src="js/nuvem.js"></script>
+  <script src="js/github.js"></script>
   <script src="data/dados.js"></script>
   <script src="js/app.js"></script>
 </body>

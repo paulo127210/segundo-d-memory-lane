@@ -1,8 +1,8 @@
 # Caderno de Memórias do 2º Ano D
 
-Site do 2º Ano D do Colégio Estadual Rodolpho Zaninelli. Ele reúne uma carta de boas-vindas, galeria de fotos, linha do tempo, turma, frases, uma página só de álbuns (com fotos e vídeos) e uma despedida com o código Turma2D.java. Foi feito com HTML, CSS e JavaScript, sem precisar instalar nada, e está publicado na Vercel.
+Site do 2º Ano D do Colégio Estadual Rodolpho Zaninelli. Ele reúne uma carta de boas-vindas, galeria de fotos, linha do tempo, turma, frases, uma página só de álbuns (com fotos e vídeos) e uma despedida com o código Turma2D.java. Foi feito com HTML, CSS e JavaScript, sem precisar instalar nada. Tudo fica guardado neste repositório do GitHub e a Vercel publica sozinha.
 
-Com a nuvem ligada (Supabase), quem entra com o e-mail @escola.pr.gov.br vê uma cartinha logo depois do login, e o que é salvo pelo modo de edição (textos, fotos e vídeos) aparece para todo mundo.
+Quem entra com o e-mail @escola.pr.gov.br vê uma cartinha logo depois de entrar. O que é salvo pelo modo de edição (textos, fotos e vídeos) vai direto para o GitHub e aparece para todo mundo.
 
 ## Estrutura
 
@@ -10,20 +10,28 @@ Com a nuvem ligada (Supabase), quem entra com o e-mail @escola.pr.gov.br vê uma
 index.html        página principal (capa, carta, galeria, linha do tempo, turma, frases, despedida)
 albuns.html       página só dos álbuns (aba "Álbuns" do menu)
 css/style.css     visual (cores, fontes, layout)
-js/config.js      senha de edição, tamanho das fotos e dados da nuvem (Supabase)
-js/nuvem.js       login com o e-mail da escola, conteúdo publicado e envio de fotos e vídeos
-js/app.js         toda a lógica (exibição, edição, login, fotos, cartinha)
-data/dados.js     conteúdo inicial do site (usado enquanto a nuvem não tiver nada publicado)
+js/config.js      senha de edição, tamanho das fotos, repositório do GitHub e domínio do e-mail
+js/github.js      grava as alterações, fotos e vídeos direto no GitHub
+js/app.js         toda a lógica (exibição, edição, entrada com e-mail, cartinha, fotos)
+data/dados.js     conteúdo do site (textos e caminhos das fotos)
+img/enviados/     fotos e vídeos enviados pelo site
 ```
 
-## Nuvem (Supabase)
+## Salvar no GitHub direto pelo site
 
-- **Login:** o botão **Entrar** no topo pede o e-mail @escola.pr.gov.br. A pessoa recebe um código de 6 números (ou um link) no e-mail. E-mails de outros domínios são recusados.
-- **Cartinha:** aparece logo depois do login, uma vez a cada login. O texto fica nos campos `cartinhaTitulo`, `cartinhaTexto` e `cartinhaAssinatura`. Para mudar, entre em **Editar**, clique em **✉ Cartinha**, escreva e depois **Salvar e concluir**.
-- **Publicar:** no modo de edição, **Salvar e concluir** publica para todo mundo na hora (tabela `conteudo`, linha 1). Precisa estar logado com o e-mail da escola e saber a senha de edição.
-- **Fotos e vídeos:** vão para o armazenamento `midias` do Supabase. Nos álbuns dá para mandar vídeos MP4 de até 50 MB (limite do plano grátis).
-- **Limite de e-mails:** o envio de e-mail embutido do Supabase manda poucos e-mails por hora. Se muita gente for entrar ao mesmo tempo, configure um SMTP próprio no painel do Supabase (Authentication > Emails > SMTP).
-- Depois que algo foi publicado na nuvem, o `data/dados.js` deixa de ser usado. Ele só vale se a nuvem estiver desligada (campos `SUPABASE_URL` e `SUPABASE_CHAVE` vazios em `js/config.js`) ou fora do ar.
+1. Crie um token no GitHub: **Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token**. Em **Repository access** escolha só `segundo-d-memory-lane` e em **Permissions > Contents** marque **Read and write**.
+2. No site, clique em **Editar**, digite a senha e clique em **🔑 Conectar GitHub**. Cole o token e clique em **Conectar**. Isso é feito uma vez por navegador.
+3. Edite o que quiser (textos, fotos, vídeos nos álbuns) e clique em **Salvar e concluir**. O site grava tudo num commit só, e em cerca de 1 minuto a Vercel publica para todo mundo.
+
+O token fica guardado só no navegador de quem colou e nunca vai para o código. Não compartilhe o token. Para tirar de um navegador, abra **Conectar GitHub** e clique em **Desconectar**.
+
+Vídeos: MP4 de até 50 MB (o GitHub recusa arquivos acima de 100 MB). Vídeos só podem ser enviados com o GitHub conectado.
+
+## Entrada com o e-mail da escola e cartinha
+
+- O botão **Entrar** no topo pede o e-mail @escola.pr.gov.br. Outros domínios são recusados.
+- Logo depois de entrar aparece a cartinha. O texto fica nos campos `cartinhaTitulo`, `cartinhaTexto` e `cartinhaAssinatura`. Para mudar, entre em **Editar**, clique em **✉ Cartinha**, escreva e depois **Salvar e concluir**.
+- Como o site é só de arquivos (sem servidor), a entrada confere o domínio do e-mail mas não manda código de confirmação. Ela identifica a pessoa, mas não protege o conteúdo: o site continua aberto ao público.
 
 ## Como abrir
 
@@ -31,11 +39,11 @@ Dê dois cliques no `index.html`. Para usar o login de edição, abra o site por
 
 ## Como editar o conteúdo
 
-1. Clique em **Editar**. Com a nuvem ligada, entre primeiro com o e-mail da escola. Depois digite a senha de edição (a padrão é `segundoD2026`).
+1. Clique em **Editar** e digite a senha de edição. A senha padrão é `segundoD2026`.
 2. Clique em qualquer texto para alterar. Clique em qualquer foto para trocar.
 3. Use os botões **+ Adicionar** de cada seção e as setas ou **Remover** de cada item.
-4. Clique em **Salvar e concluir**. Com a nuvem ligada e logado com o e-mail da escola, as alterações são publicadas na hora para todo mundo. Sem a nuvem, ficam guardadas só neste navegador.
-5. Sem a nuvem, para publicar, entre em **Editar**, clique em **Baixar dados** e substitua o arquivo `data/dados.js` do projeto pelo que foi baixado. Depois envie para o GitHub. O **Baixar dados** também serve como cópia de segurança do conteúdo.
+4. Clique em **Salvar e concluir**. Com o GitHub conectado, as alterações são gravadas no repositório e publicadas para todo mundo. Sem o GitHub conectado, ficam guardadas só neste navegador.
+5. Sem o GitHub conectado, dá para publicar à mão: clique em **Baixar dados**, substitua o `data/dados.js` do projeto pelo arquivo baixado e envie para o GitHub. O **Baixar dados** também serve como cópia de segurança.
 
 Quando uma versão nova do `dados.js` é publicada, o navegador descarta sozinho o rascunho antigo e mostra o conteúdo novo. Por isso, baixe e publique suas alterações antes de alguém enviar outra versão.
 
