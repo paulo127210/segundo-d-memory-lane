@@ -16,8 +16,8 @@ window.DADOS = {
   "tituloTurma": "A turma",
   "tituloFrases": "Frases que a gente não esquece",
   "tituloAlbuns": "Álbuns da turma",
-  "cartinhaTitulo": "Uma cartinha para você",
-  "cartinhaTexto": "Que bom que você entrou! Este cantinho é nosso: as fotos, os vídeos e as histórias do 2º D ficam guardados aqui para sempre.\n\nAproveite, mate a saudade e deixe sua marca.",
+  "cartinhaTitulo": "💌 Uma caixinha de memórias — 2° Ds | 2026",
+  "cartinhaTexto": "Seja bem-vindo(a) ao nosso cantinho de recordações! ♡\n\nEste site foi criado com muito carinho para guardar um pouquinho de tudo o que vivemos juntos no 2° Ds de 2026.\n\nAqui, cada foto, vídeo, risada, brincadeira, passeio e até os momentos mais simples têm um significado especial. São lembranças de uma fase que, mesmo parecendo comum enquanto acontece, um dia vai deixar muita saudade.\n\nEntre conversas, bagunças, amizades, trabalhos e momentos inesquecíveis, construímos uma história que merece ser lembrada.\n\nTalvez o tempo passe, nossos caminhos mudem e cada um siga sua própria direção, mas queremos que este cantinho seja uma forma de voltar no tempo sempre que a saudade bater.\n\nQue cada lembrança aqui guardada nos faça sorrir e lembrar de como foi especial viver tudo isso.\n\nPorque algumas fases passam, mas as memórias ficam para sempre!\n\nCom carinho,\n2° Ds — Turma de 2026 🎀",
   "cartinhaAssinatura": "com carinho, 2º Ano D",
   "galeria": [
     {
@@ -325,18 +325,6 @@ window.DADOS = {
         {
           "id": "al1f4",
           "src": "img/visita-tecnica-4.jpg",
-          "legenda": ""
-        }
-      ]
-    },
-    {
-      "id": "al2",
-      "titulo": "Melhores em Frequência",
-      "descricao": "",
-      "fotos": [
-        {
-          "id": "afmx3c1kbmbg5a",
-          "src": "img/enviados/foto-mx3c1kbltra2l.jpg",
           "legenda": ""
         }
       ]
