@@ -298,7 +298,7 @@ window.DADOS = {
   "albuns": [
     {
       "id": "al1",
-      "titulo": "Visita Técnica Ds",
+      "titulo": "Visita Técnica Ds I",
       "descricao": "",
       "fotos": [
         {
@@ -328,6 +328,12 @@ window.DADOS = {
           "legenda": ""
         }
       ]
+    },
+    {
+      "id": "almx3cgi00dkq9",
+      "titulo": "Visita Técnica Ds II",
+      "descricao": "Uma descrição curta.",
+      "fotos": []
     },
     {
       "id": "al4",
