@@ -238,6 +238,43 @@ body.editando .marco .ferramentas { top: 0; right: 0; }
 }
 .mensagem.visivel { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+/* Conta da escola (Entrar / Sair) */
+.conta-botao {
+  padding: .5rem 1rem; border: 1px solid var(--terracota); border-radius: 999px;
+  background: transparent; color: var(--terracota); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+}
+.conta-botao:hover { background: var(--terracota); color: #fff; }
+
+/* Chamada para a página de álbuns */
+.chamada-albuns { padding-top: 1rem; padding-bottom: 1rem; }
+.chamada-link {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; max-width: 760px; margin: 0 auto;
+  padding: 1.6rem 1.8rem; background: var(--papel-claro); border: 1px dashed var(--terracota);
+  color: inherit; text-decoration: none; box-shadow: var(--sombra); transform: rotate(.4deg);
+}
+.chamada-link .sobretitulo { width: 100%; margin: 0; }
+.chamada-titulo { flex: 1; font-family: var(--serifa); font-size: clamp(1.3rem, 3vw, 1.7rem); }
+.chamada-seta { font-size: 2rem; color: var(--terracota); transition: transform .2s; }
+.chamada-link:hover .chamada-seta { transform: translateX(6px); }
+
+/* Página de álbuns */
+.pagina-albuns { min-height: 70vh; }
+.titulo-pagina { font-family: var(--serifa); font-weight: 400; font-size: clamp(2.4rem, 6vw, 3.6rem); margin: 0; line-height: 1.1; }
+.descricao-pagina { color: var(--tinta-suave); margin: .6rem 0 0; }
+
+/* Cartinha depois do login */
+.janela.cartinha { max-width: 520px; padding: 1.4rem; background: transparent; box-shadow: none; }
+.cartinha-papel {
+  padding: 1.8rem 2rem; transform: rotate(-.8deg);
+  background-color: #fffdf6; box-shadow: var(--sombra);
+  background-image: repeating-linear-gradient(transparent 0 29px, rgba(187, 90, 63, .18) 29px 30px);
+}
+.janela.cartinha .cartinha-papel p { margin: 0; color: var(--tinta); line-height: 30px; }
+.cartinha-titulo { font-family: var(--mao); font-size: 2.1rem; color: var(--terracota) !important; }
+.cartinha-texto { font-family: var(--mao); font-size: 1.45rem; white-space: pre-line; }
+.cartinha-assinatura { font-family: var(--mao); font-size: 1.4rem; text-align: right; color: var(--terracota) !important; margin-top: .6rem !important; }
+.janela.cartinha .janela-acoes { justify-content: center; }
+
 /* Celular */
 @media (max-width: 820px) {
   .menu-botao { display: block; }

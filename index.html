@@ -14,7 +14,7 @@
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
   <div id="aviso-rascunho" class="aviso" hidden>
-    Você está vendo alterações salvas só neste navegador. Para publicar, use <strong>Baixar dados</strong> e envie o arquivo para o GitHub.
+    Você está vendo alterações salvas só neste navegador. Para que todos vejam, entre com o e-mail da escola, clique em <strong>Editar</strong> e depois em <strong>Salvar e concluir</strong>.
   </div>
 
   <header class="topo">
@@ -31,7 +31,7 @@
       <a href="#linha-do-tempo">Linha do tempo</a>
       <a href="#turma">Turma</a>
       <a href="#frases">Frases</a>
-      <a href="#albuns">Álbuns</a>
+      <a href="albuns.html">Álbuns</a>
     </nav>
   </header>
 
@@ -86,12 +86,12 @@
       <div class="frases" data-lista="frases"></div>
     </section>
 
-    <section id="albuns" class="secao">
-      <header class="secao-topo">
-        <p class="sobretitulo">Álbuns</p>
-        <h2 data-campo="tituloAlbuns"></h2>
-      </header>
-      <div class="albuns" data-lista="albuns"></div>
+    <section class="secao chamada-albuns" aria-label="Álbuns">
+      <a class="chamada-link" href="albuns.html">
+        <span class="sobretitulo">Álbuns</span>
+        <span class="chamada-titulo">Veja todos os álbuns da turma, com fotos e vídeos</span>
+        <span class="chamada-seta" aria-hidden="true">→</span>
+      </a>
     </section>
 
     <section id="despedida" class="secao despedida">
@@ -117,6 +117,7 @@
     <button id="btn-editar" class="barra-principal">✎ Editar</button>
     <div class="barra-edicao" hidden>
       <button id="btn-salvar" class="barra-principal">💾 Salvar e concluir</button>
+      <button id="btn-cartinha" hidden>✉ Cartinha</button>
       <button id="btn-baixar">Baixar dados</button>
       <button id="btn-carregar">Carregar dados</button>
       <button id="btn-descartar">Descartar rascunho</button>
@@ -141,6 +142,43 @@
     </form>
   </dialog>
 
+  <!-- Login com o e-mail da escola -->
+  <dialog id="login-escola" class="janela">
+    <form data-passo="1">
+      <h2>Entrar com o e-mail da escola</h2>
+      <p class="motivo"></p>
+      <label for="email-escola">E-mail</label>
+      <input type="email" id="email-escola" autocomplete="email" placeholder="nome.sobrenome@escola.pr.gov.br" required>
+      <div class="janela-acoes">
+        <button type="button" data-fechar>Cancelar</button>
+        <button type="submit" class="primario">Receber código</button>
+      </div>
+    </form>
+    <form data-passo="2" hidden>
+      <h2>Confira o seu e-mail</h2>
+      <p>Mandamos um código para <strong class="email-enviado"></strong>. Digite abaixo ou toque no link que veio no e-mail.</p>
+      <label for="codigo-escola">Código</label>
+      <input type="text" id="codigo-escola" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required>
+      <div class="janela-acoes">
+        <button type="button" data-voltar>Trocar e-mail</button>
+        <button type="submit" class="primario">Entrar</button>
+      </div>
+    </form>
+    <p class="erro" hidden></p>
+  </dialog>
+
+  <!-- Cartinha que aparece logo depois do login -->
+  <dialog id="cartinha" class="janela cartinha">
+    <div class="cartinha-papel">
+      <p class="cartinha-titulo" data-campo="cartinhaTitulo"></p>
+      <p class="cartinha-texto" data-campo="cartinhaTexto"></p>
+      <p class="cartinha-assinatura" data-campo="cartinhaAssinatura"></p>
+    </div>
+    <div class="janela-acoes">
+      <button type="button" class="primario" data-fechar>Fechar</button>
+    </div>
+  </dialog>
+
   <!-- Visualizador de fotos e álbuns -->
   <dialog id="visor" class="visor">
     <button class="visor-fechar" aria-label="Fechar">×</button>
@@ -155,6 +193,8 @@
   <div id="mensagem" class="mensagem" role="status" aria-live="polite"></div>
 
   <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/nuvem.js"></script>
   <script src="data/dados.js"></script>
   <script src="js/app.js"></script>
 </body>

@@ -1,13 +1,18 @@
 /*
  * Caderno de Memórias do 2º Ano D
- * Lógica do site: exibe o conteúdo de data/dados.js e permite editar tudo
- * pelo próprio site (textos, fotos, itens), salvando um rascunho no navegador
- * e exportando o arquivo dados.js para publicar no GitHub.
+ * Lógica do site: exibe o conteúdo e permite editar tudo pelo próprio site
+ * (textos, fotos, vídeos, itens).
+ *
+ * Com a nuvem ligada (js/nuvem.js + Supabase), o conteúdo publicado vem do banco,
+ * "Salvar e concluir" publica para todo mundo e as fotos e vídeos vão para o
+ * armazenamento da nuvem. Sem a nuvem, vale o data/dados.js e as alterações
+ * ficam só no navegador (rascunho), como antes.
  */
 (function () {
   "use strict";
 
   const CONFIG = window.CONFIG || {};
+  const Nuvem = window.Nuvem || { ativo: false, usuario: () => null, ouvir: () => {} };
   const CHAVE_SESSAO = "segundoD.logado";
   const LISTAS = ["galeria", "linhaDoTempo", "turma", "frases", "albuns"];
 
@@ -16,7 +21,8 @@
   let copiaAntesDeEditar = null;
   let editando = false;
   let alterado = false;
-  let destinoImagem = null; // função que recebe a imagem escolhida
+  let destinoImagem = null; // função que recebe as mídias escolhidas: [{ src, tipo }]
+  let aceitaVideo = false;
 
   /* ---------- Utilidades ---------- */
 
@@ -172,8 +178,8 @@
         );
       });
       if (!fotos.length) container.appendChild(el("p", { classe: "vazio", texto: "Nenhuma foto ainda." }));
-      return botaoAdicionar("Adicionar fotos", () => escolherImagens(true, (imagens) => {
-        imagens.forEach((src) => dados.galeria.push({ id: novoId("g"), src: src, legenda: "Escreva uma legenda" }));
+      return botaoAdicionar("Adicionar fotos", () => escolherImagens(true, (midias) => {
+        midias.forEach((m) => dados.galeria.push({ id: novoId("g"), src: m.src, legenda: "Escreva uma legenda" }));
         marcarAlterado();
         desenharListas();
       }));
@@ -242,14 +248,16 @@
         const capa = album.fotos.find((f) => f.src && !ehVideo(f));
         const adicionarFotos = el("button", {
           type: "button",
-          texto: "+ Fotos",
+          texto: Nuvem.ativo ? "+ Fotos e vídeos" : "+ Fotos",
           onclick: (evento) => {
             evento.stopPropagation();
-            escolherImagens(true, (imagens) => {
-              imagens.forEach((src) => album.fotos.push({ id: novoId("af"), src: src, legenda: "" }));
+            escolherImagens(true, (midias) => {
+              midias.forEach((m) => album.fotos.push(m.tipo === "video"
+                ? { id: novoId("av"), src: m.src, tipo: "video", legenda: "" }
+                : { id: novoId("af"), src: m.src, legenda: "" }));
               marcarAlterado();
               desenharListas();
-            });
+            }, true);
           }
         });
         const cartao = el("article", { classe: "album", "data-id": album.id, tabindex: "0", role: "button", "aria-label": "Abrir álbum " + (album.titulo || "") }, [
@@ -267,7 +275,7 @@
           if (evento.target.closest(".ferramentas")) return;
           if (editando && evento.target.closest("[data-item-campo]")) return;
           if (!album.fotos.length) {
-            mostrarMensagem(editando ? "Use \"+ Fotos\" para colocar fotos neste álbum." : "Este álbum ainda não tem fotos.");
+            mostrarMensagem(editando ? "Use o botão \"+ Fotos\" para colocar fotos neste álbum." : "Este álbum ainda não tem fotos.");
             return;
           }
           abrirVisor(album.fotos, 0, album);
@@ -395,16 +403,16 @@
     if (!img || img.closest(".visor")) return;
     evento.preventDefault();
     if (img.dataset.imagem) {
-      escolherImagens(false, ([src]) => {
-        dados[img.dataset.imagem] = src;
+      escolherImagens(false, ([m]) => {
+        dados[img.dataset.imagem] = m.src;
         marcarAlterado();
         desenharCampos();
       });
     } else {
       const item = acharItem(img);
       if (!item) return;
-      escolherImagens(false, ([src]) => {
-        item[img.dataset.itemImagem] = src;
+      escolherImagens(false, ([m]) => {
+        item[img.dataset.itemImagem] = m.src;
         marcarAlterado();
         desenharListas();
       });
@@ -415,28 +423,63 @@
 
   const entradaImagem = document.getElementById("arquivo-imagem");
 
-  function escolherImagens(varias, callback) {
+  function naNuvem() {
+    return Nuvem.ativo && !!Nuvem.usuario();
+  }
+
+  function escolherImagens(varias, callback, permitirVideo) {
     destinoImagem = callback;
+    aceitaVideo = !!permitirVideo && naNuvem();
     entradaImagem.multiple = varias;
+    entradaImagem.accept = aceitaVideo ? "image/*,video/*" : "image/*";
     entradaImagem.value = "";
     entradaImagem.click();
   }
 
+  function dataUrlParaBlob(dataUrl) {
+    const [cabecalho, base64] = dataUrl.split(",");
+    const tipo = (/data:([^;]+)/.exec(cabecalho) || [])[1] || "image/jpeg";
+    const bytes = atob(base64);
+    const lista = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) lista[i] = bytes.charCodeAt(i);
+    return new Blob([lista], { type: tipo });
+  }
+
   entradaImagem.addEventListener("change", async () => {
-    const arquivos = Array.from(entradaImagem.files || []).filter((f) => f.type.startsWith("image/"));
+    const todos = Array.from(entradaImagem.files || []);
+    const arquivos = todos.filter((f) => f.type.startsWith("image/") || (aceitaVideo && f.type.startsWith("video/")));
     if (!arquivos.length || !destinoImagem) return;
-    mostrarMensagem("Preparando " + arquivos.length + (arquivos.length === 1 ? " foto..." : " fotos..."));
-    try {
-      const imagens = [];
-      for (const arquivo of arquivos) imagens.push(await reduzirImagem(arquivo));
-      destinoImagem(imagens);
-      mostrarMensagem("Foto adicionada. Lembre de salvar.");
-    } catch (erro) {
-      console.error(erro);
-      mostrarMensagem("Não consegui abrir essa imagem. Tente outra (JPG ou PNG).");
-    } finally {
-      destinoImagem = null;
+    const destino = destinoImagem;
+    const limiteVideo = (CONFIG.VIDEO_MAX_MB || 50) * 1024 * 1024;
+    const nuvem = naNuvem();
+    mostrarMensagem((nuvem ? "Enviando " : "Preparando ") + arquivos.length + (arquivos.length === 1 ? " arquivo..." : " arquivos..."));
+    const midias = [];
+    let falhas = 0;
+    for (const arquivo of arquivos) {
+      try {
+        if (arquivo.type.startsWith("video/")) {
+          if (arquivo.size > limiteVideo) {
+            falhas += 1;
+            mostrarMensagem("O vídeo " + arquivo.name + " passa de " + (CONFIG.VIDEO_MAX_MB || 50) + " MB. Corte ou diminua o vídeo e tente de novo.");
+            continue;
+          }
+          midias.push({ src: await Nuvem.enviarArquivo(arquivo, "videos"), tipo: "video" });
+        } else {
+          const reduzida = await reduzirImagem(arquivo);
+          const src = nuvem ? await Nuvem.enviarArquivo(dataUrlParaBlob(reduzida), "fotos") : reduzida;
+          midias.push({ src: src, tipo: "foto" });
+        }
+        if (nuvem) mostrarMensagem("Enviado " + midias.length + " de " + arquivos.length + "...");
+      } catch (erro) {
+        console.error(erro);
+        falhas += 1;
+      }
     }
+    destinoImagem = null;
+    if (midias.length) destino(midias);
+    if (falhas && !midias.length) mostrarMensagem("Não consegui enviar. Confira a internet e tente de novo (fotos JPG ou PNG, vídeos MP4).");
+    else if (falhas) mostrarMensagem(midias.length + " enviados e " + falhas + " com problema. Lembre de salvar.");
+    else mostrarMensagem((midias.length === 1 ? "Arquivo adicionado." : midias.length + " arquivos adicionados.") + " Lembre de salvar.");
   });
 
   function reduzirImagem(arquivo) {
@@ -517,8 +560,8 @@
         ehVideo(fotos[indice]) ? null : el("button", {
           type: "button",
           texto: "Trocar foto",
-          onclick: () => escolherImagens(false, ([src]) => {
-            fotos[indice].src = src;
+          onclick: () => escolherImagens(false, ([m]) => {
+            fotos[indice].src = m.src;
             marcarAlterado();
             mostrar();
             desenharListas();
@@ -651,12 +694,35 @@
   }
 
   botaoEditar.addEventListener("click", () => {
-    if (sessionStorage.getItem(CHAVE_SESSAO) === "1") entrarEdicao();
-    else pedirLogin();
+    const seguir = () => {
+      if (sessionStorage.getItem(CHAVE_SESSAO) === "1") entrarEdicao();
+      else pedirLogin();
+    };
+    // Com a nuvem ligada, só quem entrou com o e-mail da escola pode publicar.
+    if (Nuvem.ativo && !Nuvem.usuario()) {
+      abrirLoginEscola("Para editar e publicar, entre primeiro com o seu e-mail @" + Nuvem.dominio + ".", seguir);
+      return;
+    }
+    seguir();
   });
 
   document.getElementById("btn-salvar").addEventListener("click", async () => {
     if (document.activeElement && document.activeElement.isContentEditable) document.activeElement.blur();
+    if (naNuvem()) {
+      try {
+        mostrarMensagem("Publicando...");
+        await Nuvem.publicar(dados);
+        try { await banco.apagar(); } catch (e) { /* sem rascunho */ }
+        alterado = false;
+        sairEdicao();
+        mostrarAvisoRascunho(false);
+        mostrarMensagem("Publicado! Todo mundo já vê as alterações.");
+        return;
+      } catch (erro) {
+        console.error(erro);
+        mostrarMensagem("Não consegui publicar agora. Guardei neste navegador; tente salvar de novo daqui a pouco.");
+      }
+    }
     try {
       await banco.gravar({ versaoBase: VERSAO_PUBLICADA, dados: dados });
       alterado = false;
@@ -745,6 +811,155 @@
     document.getElementById("aviso-rascunho").hidden = !mostrar;
   }
 
+  /* ---------- Conta da escola (login @escola) e cartinha ---------- */
+
+  const janelaEscola = document.getElementById("login-escola");
+  const janelaCartinha = document.getElementById("cartinha");
+  const botaoConta = el("button", { type: "button", classe: "conta-botao", hidden: "" });
+  const topo = document.querySelector(".topo");
+  if (topo && Nuvem.ativo) topo.appendChild(botaoConta);
+  let depoisDoLogin = null;
+  let emailPendente = "";
+
+  function atualizarConta() {
+    if (!Nuvem.ativo) return;
+    const usuario = Nuvem.usuario();
+    botaoConta.hidden = false;
+    botaoConta.textContent = usuario ? "Sair" : "Entrar";
+    botaoConta.title = usuario ? "Conectado como " + usuario.email : "Entrar com o e-mail da escola";
+    botaoConta.setAttribute("aria-label", botaoConta.title);
+  }
+
+  botaoConta.addEventListener("click", async () => {
+    if (Nuvem.usuario()) {
+      if (editando && alterado && !window.confirm("Sair da conta sem salvar as alterações?")) return;
+      if (editando) {
+        dados = copiaAntesDeEditar || dados;
+        alterado = false;
+        sessionStorage.removeItem(CHAVE_SESSAO);
+        sairEdicao();
+      }
+      await Nuvem.sair();
+      atualizarConta();
+      mostrarMensagem("Você saiu da conta.");
+    } else {
+      abrirLoginEscola("", null);
+    }
+  });
+
+  function passoLogin(numero) {
+    janelaEscola.querySelector('[data-passo="1"]').hidden = numero !== 1;
+    janelaEscola.querySelector('[data-passo="2"]').hidden = numero !== 2;
+    janelaEscola.querySelector(".erro").hidden = true;
+  }
+
+  function erroEscola(texto) {
+    const erro = janelaEscola.querySelector(".erro");
+    erro.textContent = texto;
+    erro.hidden = false;
+  }
+
+  function abrirLoginEscola(motivo, depois) {
+    if (!janelaEscola) return;
+    depoisDoLogin = depois;
+    janelaEscola.querySelector(".motivo").textContent = motivo || "Entre com o e-mail @" + Nuvem.dominio + " que a escola te deu.";
+    document.getElementById("email-escola").value = emailPendente;
+    document.getElementById("codigo-escola").value = "";
+    passoLogin(1);
+    janelaEscola.showModal();
+    document.getElementById("email-escola").focus();
+  }
+
+  if (janelaEscola) {
+    janelaEscola.querySelector('[data-passo="1"]').addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      const email = document.getElementById("email-escola").value.trim().toLowerCase();
+      if (!Nuvem.emailValido(email)) {
+        erroEscola("Use o seu e-mail @" + Nuvem.dominio + ".");
+        return;
+      }
+      const botao = evento.target.querySelector("button[type=submit]");
+      botao.disabled = true;
+      try {
+        await Nuvem.pedirCodigo(email);
+        emailPendente = email;
+        janelaEscola.querySelector(".email-enviado").textContent = email;
+        passoLogin(2);
+        document.getElementById("codigo-escola").focus();
+      } catch (erro) {
+        console.error(erro);
+        const muitos = /rate|limit|seconds/i.test(String(erro && erro.message));
+        erroEscola(muitos ? "Muitos pedidos seguidos. Espere um minuto e tente de novo." : "Não consegui mandar o código. Confira o e-mail e a internet.");
+      } finally {
+        botao.disabled = false;
+      }
+    });
+
+    janelaEscola.querySelector('[data-passo="2"]').addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      const codigo = document.getElementById("codigo-escola").value.replace(/\D/g, "");
+      if (codigo.length < 6) {
+        erroEscola("Digite o código que chegou no seu e-mail.");
+        return;
+      }
+      const botao = evento.target.querySelector("button[type=submit]");
+      botao.disabled = true;
+      try {
+        await Nuvem.confirmarCodigo(emailPendente, codigo);
+        janelaEscola.close();
+      } catch (erro) {
+        console.error(erro);
+        erroEscola("Código errado ou vencido. Confira ou peça um novo.");
+      } finally {
+        botao.disabled = false;
+      }
+    });
+
+    janelaEscola.querySelectorAll("[data-fechar]").forEach((b) => b.addEventListener("click", () => janelaEscola.close()));
+    janelaEscola.querySelector("[data-voltar]").addEventListener("click", () => passoLogin(1));
+  }
+
+  function abrirCartinha() {
+    if (!janelaCartinha) return;
+    desenharCampos();
+    aplicarEdicao();
+    if (!janelaCartinha.open) janelaCartinha.showModal();
+  }
+
+  if (janelaCartinha) {
+    janelaCartinha.querySelector("[data-fechar]").addEventListener("click", () => janelaCartinha.close());
+    const botaoVerCartinha = document.getElementById("btn-cartinha");
+    if (botaoVerCartinha) {
+      botaoVerCartinha.hidden = !Nuvem.ativo;
+      botaoVerCartinha.addEventListener("click", abrirCartinha);
+    }
+  }
+
+  // Logo depois de entrar com o e-mail da escola, aparece a cartinha (uma vez por login).
+  Nuvem.ouvir((evento, usuario) => {
+    atualizarConta();
+    if (evento === "DOMINIO_INVALIDO") {
+      mostrarMensagem("Só dá para entrar com e-mail @" + Nuvem.dominio + ".");
+      return;
+    }
+    if (evento !== "SIGNED_IN" || !usuario) return;
+    const chave = "segundoD.cartinha." + usuario.id + "." + (usuario.last_sign_in_at || "");
+    let jaViu = false;
+    try { jaViu = localStorage.getItem(chave) === "1"; localStorage.setItem(chave, "1"); } catch (e) { /* sem armazenamento */ }
+    if (depoisDoLogin) {
+      const seguir = depoisDoLogin;
+      depoisDoLogin = null;
+      if (!jaViu) {
+        abrirCartinha();
+        janelaCartinha.addEventListener("close", seguir, { once: true });
+      } else {
+        seguir();
+      }
+      return;
+    }
+    if (!jaViu) abrirCartinha();
+  });
+
   /* ---------- Menu ---------- */
 
   const botaoMenu = document.querySelector(".menu-botao");
@@ -765,7 +980,10 @@
     const observador = new IntersectionObserver((entradas) => {
       entradas.forEach((entrada) => {
         if (!entrada.isIntersecting) return;
-        links.forEach((link) => link.classList.toggle("ativo", link.getAttribute("href") === "#" + entrada.target.id));
+        links.forEach((link) => {
+          const href = link.getAttribute("href") || "";
+          if (href.includes("#")) link.classList.toggle("ativo", href.endsWith("#" + entrada.target.id));
+        });
       });
     }, { rootMargin: "-40% 0px -55% 0px" });
     document.querySelectorAll("main section[id]").forEach((secao) => observador.observe(secao));
@@ -775,6 +993,24 @@
 
   async function iniciar() {
     desenharTudo();
+    if (Nuvem.ativo) {
+      try {
+        await Nuvem.carregarSessao();
+      } catch (erro) {
+        console.warn("Sessão indisponível:", erro);
+      }
+      atualizarConta();
+      try {
+        const publicado = await Nuvem.carregarConteudo();
+        if (publicado && !editando) {
+          dados = publicado.dados;
+          desenharTudo();
+        }
+        return; // com a nuvem, o que vale é o conteúdo publicado
+      } catch (erro) {
+        console.warn("Nuvem indisponível, usando os dados do site:", erro);
+      }
+    }
     try {
       const rascunho = await banco.ler();
       // Rascunhos antigos (sem versão) ou feitos sobre outra versão publicada são descartados,

@@ -17,6 +17,9 @@ window.DADOS = {
   "tituloTurma": "A turma",
   "tituloFrases": "Frases que a gente não esquece",
   "tituloAlbuns": "Álbuns da turma",
+  "cartinhaTitulo": "Uma cartinha para você",
+  "cartinhaTexto": "Que bom que você entrou! Este cantinho é nosso: as fotos, os vídeos e as histórias do 2º D ficam guardados aqui para sempre.\n\nAproveite, mate a saudade e deixe sua marca.",
+  "cartinhaAssinatura": "com carinho, 2º Ano D",
   "galeria": [
     {
       "id": "g-aniversario",
