@@ -70,8 +70,10 @@
 
     /** Confere se o token funciona e pode gravar no repositório. */
     async testar() {
-      const info = await chamar("", {});
-      if (!info.permissions || !info.permissions.push) throw new Error("SEM_PERMISSAO");
+      await chamar("", {}); // o token enxerga o repositório?
+      // Testa de verdade a permissão de gravar (Contents: Read and write) criando um arquivo
+      // solto, que não entra em nenhum commit e o GitHub descarta sozinho.
+      await chamar("/git/blobs", { method: "POST", body: JSON.stringify({ content: "teste", encoding: "utf-8" }) });
       return true;
     },
 

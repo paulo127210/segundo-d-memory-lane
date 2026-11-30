@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="bloqueado">
   <a class="pular" href="#albuns">Pular para o conteúdo</a>
 
   <div id="aviso-rascunho" class="aviso" hidden>
@@ -81,17 +81,21 @@
     </form>
   </dialog>
 
-  <!-- Entrada com o e-mail da escola -->
-  <dialog id="login-escola" class="janela">
+  <!-- Cadastro de acesso: sem ele o site fica escondido -->
+  <dialog id="login-escola" class="janela cadastro">
     <form>
-      <h2>Entrar</h2>
-      <p>Digite o seu e-mail @escola.pr.gov.br.</p>
-      <label for="email-escola">E-mail</label>
+      <p class="sobretitulo">2º Ano D · Caderno de memórias</p>
+      <h2>Cadastro da turma</h2>
+      <p>Este caderno é só da turma. Faça seu cadastro com o e-mail da escola e o código que o professor passou.</p>
+      <label for="nome-escola">Seu nome</label>
+      <input type="text" id="nome-escola" autocomplete="name" required>
+      <label for="email-escola">E-mail da escola</label>
       <input type="email" id="email-escola" autocomplete="email" placeholder="nome.sobrenome@escola.pr.gov.br" required>
+      <label for="codigo-turma">Código da turma</label>
+      <input type="password" id="codigo-turma" autocomplete="off" required>
       <p class="erro" hidden></p>
       <div class="janela-acoes">
-        <button type="button" data-fechar>Cancelar</button>
-        <button type="submit" class="primario">Entrar</button>
+        <button type="submit" class="primario">Cadastrar e entrar</button>
       </div>
     </form>
   </dialog>

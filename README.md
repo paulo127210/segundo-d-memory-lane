@@ -23,17 +23,20 @@ img/enviados/     fotos e vídeos enviados pelo site
 2. No site, clique em **Editar**, digite a senha e clique em **🔑 Conectar GitHub**. Cole o token e clique em **Conectar**. Isso é feito uma vez por navegador.
 3. Edite o que quiser (textos, fotos, vídeos nos álbuns) e clique em **Salvar e concluir**. O site grava tudo num commit só, e em cerca de 1 minuto a Vercel publica para todo mundo.
 
+Ao conectar, o site testa se o token consegue gravar. Se aparecer erro, o token foi criado sem a permissão **Contents: Read and write** ou sem marcar o repositório: crie outro.
+
 Se clicar em **Salvar e concluir** sem o GitHub conectado, o site pede o token antes. Cancelando, as alterações ficam só naquele navegador (aviso no topo da página). Fotos que tinham ficado só no navegador são transformadas em arquivos na pasta `img/enviados` no próximo salvamento com o GitHub conectado.
 
 O token fica guardado só no navegador de quem colou e nunca vai para o código. Não compartilhe o token. Para tirar de um navegador, abra **Conectar GitHub** e clique em **Desconectar**.
 
 Vídeos: MP4 de até 50 MB (o GitHub recusa arquivos acima de 100 MB). Vídeos só podem ser enviados com o GitHub conectado.
 
-## Entrada com o e-mail da escola e cartinha
+## Cadastro de acesso e cartinha
 
-- O botão **Entrar** no topo pede o e-mail @escola.pr.gov.br. Outros domínios são recusados.
-- Logo depois de entrar aparece a cartinha. O texto fica nos campos `cartinhaTitulo`, `cartinhaTexto` e `cartinhaAssinatura`. Para mudar, entre em **Editar**, clique em **✉ Cartinha**, escreva e depois **Salvar e concluir**.
-- Como o site é só de arquivos (sem servidor), a entrada confere o domínio do e-mail mas não manda código de confirmação. Ela identifica a pessoa, mas não protege o conteúdo: o site continua aberto ao público.
+- Para ver o site é preciso fazer o **cadastro da turma**: nome, e-mail @escola.pr.gov.br e o **código da turma**. O código padrão é `turma2D`. Para trocar, abra o site, aperte F12, vá em Console, digite `gerarHashSenha("novoCodigo")` e cole o resultado no campo `CODIGO_TURMA_HASH` do `js/config.js`.
+- O cadastro fica guardado no navegador da pessoa. O botão **Sair** do topo apaga o cadastro daquele navegador.
+- Logo depois do cadastro aparece a cartinha. O texto fica nos campos `cartinhaTitulo`, `cartinhaTexto` e `cartinhaAssinatura`. Para mudar, entre em **Editar**, clique em **✉ Cartinha**, escreva e depois **Salvar e concluir**.
+- Limite: como o site é só de arquivos (sem servidor), o cadastro esconde o conteúdo de quem não tem o código, mas quem souber o endereço exato de uma foto ainda consegue abri-la. O site antigo do Lovable tinha pedidos de acesso aprovados pelo professor porque usava um banco de dados.
 
 ## Como abrir
 

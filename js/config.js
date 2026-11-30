@@ -17,8 +17,11 @@ window.CONFIG = {
   // (precisa do token do GitHub colado no modo de edição, botão "Conectar GitHub").
   GITHUB_REPO: "paulo127210/segundo-d-memory-lane",
   GITHUB_BRANCH: "main",
-  // Só e-mails deste domínio conseguem entrar e ver a cartinha.
+  // Para ver o site é preciso se cadastrar com um e-mail deste domínio...
   DOMINIO_EMAIL: "escola.pr.gov.br",
+  // ...e com o código da turma. O código padrão é: turma2D
+  // Para trocar, use gerarHashSenha("novoCodigo") no Console (F12) e cole o resultado aqui.
+  CODIGO_TURMA_HASH: "7c9a92bb48bdbe2e181b9f8057f4048b9e57728e01553b6ee816a58b7d9cfa75",
   // Tamanho máximo de vídeo enviado pelo site (o GitHub recusa arquivos acima de 100 MB).
   VIDEO_MAX_MB: 50,
 

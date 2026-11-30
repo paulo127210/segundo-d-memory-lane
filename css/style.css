@@ -264,6 +264,12 @@ body.editando .marco .ferramentas { top: 0; right: 0; }
 
 .janela .aviso-github { color: var(--terracota); font-weight: 600; }
 
+/* Cadastro de acesso */
+body.bloqueado .topo, body.bloqueado main, body.bloqueado .rodape, body.bloqueado .barra, body.bloqueado .aviso { visibility: hidden; }
+.janela.cadastro { max-width: 420px; }
+.janela.cadastro input { margin-bottom: .9rem; }
+.janela.cadastro::backdrop { background: var(--papel); }
+
 /* Cartinha depois do login */
 .janela.cartinha { max-width: 520px; padding: 1.4rem; background: transparent; box-shadow: none; }
 .cartinha-papel {

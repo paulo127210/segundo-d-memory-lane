@@ -58,12 +58,12 @@
     return elemento;
   }
 
-  function mostrarMensagem(texto) {
+  function mostrarMensagem(texto, tempo) {
     const caixa = document.getElementById("mensagem");
     caixa.textContent = texto;
     caixa.classList.add("visivel");
     clearTimeout(mostrarMensagem.timer);
-    mostrarMensagem.timer = setTimeout(() => caixa.classList.remove("visivel"), 3800);
+    mostrarMensagem.timer = setTimeout(() => caixa.classList.remove("visivel"), tempo || 3800);
   }
 
   function imagemVazia(texto) {
@@ -750,9 +750,10 @@
       } catch (erro) {
         console.error(erro);
         const semAcesso = erro && (erro.status === 401 || erro.status === 403 || erro.status === 404);
-        mostrarMensagem(semAcesso
-          ? "O GitHub recusou o token. Use Conectar GitHub e cole um token novo. Guardei neste navegador por enquanto."
-          : "Não consegui gravar no GitHub agora. Guardei neste navegador; tente salvar de novo.");
+        const detalhe = erro && erro.status ? " (GitHub " + erro.status + (erro.detalhe ? ": " + erro.detalhe : "") + ")" : "";
+        mostrarMensagem((semAcesso
+          ? "O GitHub recusou o token: ele precisa da permissão Contents: Read and write. Use Conectar GitHub e cole um token novo."
+          : "Não consegui gravar no GitHub agora. Confira a internet e clique em Salvar de novo.") + detalhe, 12000);
         if (pendentes.size) {
           // Fotos ainda não enviadas só existem nesta página: mantém a edição aberta para tentar de novo.
           return;
@@ -860,13 +861,13 @@
     document.getElementById("aviso-rascunho").hidden = !mostrar;
   }
 
-  /* ---------- Entrada com o e-mail da escola e cartinha ---------- */
-  // O site é só de arquivos (GitHub + Vercel), então a entrada confere o domínio
-  // do e-mail mas não manda código: é uma identificação, não uma senha.
+  /* ---------- Cadastro de acesso (e-mail da escola + código da turma) e cartinha ---------- */
+  // Para ver o site é preciso se cadastrar com o e-mail @escola.pr.gov.br e o código da turma.
+  // O site é só de arquivos (GitHub + Vercel): o cadastro fica guardado no navegador da pessoa.
 
   const janelaEscola = document.getElementById("login-escola");
   const janelaCartinha = document.getElementById("cartinha");
-  const botaoConta = el("button", { type: "button", classe: "conta-botao" });
+  const botaoConta = el("button", { type: "button", classe: "conta-botao", texto: "Sair" });
   const topo = document.querySelector(".topo");
   if (topo && janelaEscola) topo.appendChild(botaoConta);
 
@@ -874,47 +875,70 @@
     return new RegExp("^[^@\\s]+@" + DOMINIO.replace(/\./g, "\\.") + "$", "i").test((email || "").trim());
   }
 
-  function emailAtual() {
-    try { return localStorage.getItem(CHAVE_EMAIL) || ""; } catch (e) { return ""; }
+  function cadastroAtual() {
+    try {
+      const c = JSON.parse(localStorage.getItem(CHAVE_EMAIL) || "null");
+      return c && c.email && emailValido(c.email) ? c : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function liberarSite(liberado) {
+    document.body.classList.toggle("bloqueado", !liberado);
   }
 
   function atualizarConta() {
-    const email = emailAtual();
-    botaoConta.textContent = email ? "Sair" : "Entrar";
-    botaoConta.title = email ? "Você entrou como " + email : "Entrar com o e-mail da escola";
-    botaoConta.setAttribute("aria-label", botaoConta.title);
+    const cadastro = cadastroAtual();
+    liberarSite(!!cadastro || !janelaEscola);
+    botaoConta.hidden = !cadastro;
+    if (cadastro) {
+      botaoConta.title = "Você entrou como " + (cadastro.nome ? cadastro.nome + " (" + cadastro.email + ")" : cadastro.email);
+      botaoConta.setAttribute("aria-label", "Sair. " + botaoConta.title);
+    } else if (janelaEscola && !janelaEscola.open) {
+      abrirCadastro();
+    }
+  }
+
+  function abrirCadastro() {
+    janelaEscola.querySelector(".erro").hidden = true;
+    janelaEscola.showModal();
+    document.getElementById("nome-escola").focus();
   }
 
   botaoConta.addEventListener("click", () => {
-    if (emailAtual()) {
-      try { localStorage.removeItem(CHAVE_EMAIL); } catch (e) { /* sem armazenamento */ }
-      atualizarConta();
-      mostrarMensagem("Você saiu.");
-      return;
+    if (editando && alterado && !window.confirm("Sair sem salvar as alterações?")) return;
+    try { localStorage.removeItem(CHAVE_EMAIL); } catch (e) { /* sem armazenamento */ }
+    if (editando) {
+      dados = copiaAntesDeEditar || dados;
+      alterado = false;
+      sessionStorage.removeItem(CHAVE_SESSAO);
+      sairEdicao();
     }
-    const erro = janelaEscola.querySelector(".erro");
-    erro.hidden = true;
-    document.getElementById("email-escola").value = "";
-    janelaEscola.showModal();
-    document.getElementById("email-escola").focus();
+    atualizarConta();
   });
 
   if (janelaEscola) {
-    janelaEscola.querySelector("form").addEventListener("submit", (evento) => {
+    // O cadastro não pode ser fechado sem preencher.
+    janelaEscola.addEventListener("cancel", (evento) => evento.preventDefault());
+    janelaEscola.querySelector("form").addEventListener("submit", async (evento) => {
       evento.preventDefault();
+      const nome = document.getElementById("nome-escola").value.trim();
       const email = document.getElementById("email-escola").value.trim().toLowerCase();
+      const codigo = document.getElementById("codigo-turma").value.trim();
       const erro = janelaEscola.querySelector(".erro");
-      if (!emailValido(email)) {
-        erro.textContent = "Use o seu e-mail @" + DOMINIO + ".";
-        erro.hidden = false;
-        return;
+      const falhar = (texto) => { erro.textContent = texto; erro.hidden = false; };
+      if (!nome) return falhar("Digite o seu nome.");
+      if (!emailValido(email)) return falhar("Use o seu e-mail @" + DOMINIO + ".");
+      if (CONFIG.CODIGO_TURMA_HASH) {
+        if (!window.crypto || !crypto.subtle) return falhar("Abra o site pelo endereço da internet (https).");
+        if ((await hashTexto(codigo)) !== CONFIG.CODIGO_TURMA_HASH) return falhar("Código da turma errado. Peça para o professor.");
       }
-      try { localStorage.setItem(CHAVE_EMAIL, email); } catch (e) { /* sem armazenamento */ }
+      try { localStorage.setItem(CHAVE_EMAIL, JSON.stringify({ nome: nome, email: email, quando: Date.now() })); } catch (e) { /* sem armazenamento */ }
       janelaEscola.close();
       atualizarConta();
       abrirCartinha(); // logo depois de entrar, aparece a cartinha
     });
-    janelaEscola.querySelectorAll("[data-fechar]").forEach((b) => b.addEventListener("click", () => janelaEscola.close()));
   }
 
   function abrirCartinha() {
@@ -976,7 +1000,7 @@
         console.error(e);
         GitHub.esquecerToken();
         atualizarBotaoGitHub();
-        erro.textContent = "Esse token não tem permissão para gravar em " + GitHub.repo + ".";
+        erro.textContent = "Esse token não consegue gravar em " + GitHub.repo + ". Crie o token só para esse repositório com a permissão Contents: Read and write." + (e && e.status ? " (GitHub " + e.status + ")" : "");
         erro.hidden = false;
       }
     });
