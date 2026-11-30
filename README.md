@@ -23,6 +23,8 @@ img/enviados/     fotos e vídeos enviados pelo site
 2. No site, clique em **Editar**, digite a senha e clique em **🔑 Conectar GitHub**. Cole o token e clique em **Conectar**. Isso é feito uma vez por navegador.
 3. Edite o que quiser (textos, fotos, vídeos nos álbuns) e clique em **Salvar e concluir**. O site grava tudo num commit só, e em cerca de 1 minuto a Vercel publica para todo mundo.
 
+Se clicar em **Salvar e concluir** sem o GitHub conectado, o site pede o token antes. Cancelando, as alterações ficam só naquele navegador (aviso no topo da página). Fotos que tinham ficado só no navegador são transformadas em arquivos na pasta `img/enviados` no próximo salvamento com o GitHub conectado.
+
 O token fica guardado só no navegador de quem colou e nunca vai para o código. Não compartilhe o token. Para tirar de um navegador, abra **Conectar GitHub** e clique em **Desconectar**.
 
 Vídeos: MP4 de até 50 MB (o GitHub recusa arquivos acima de 100 MB). Vídeos só podem ser enviados com o GitHub conectado.

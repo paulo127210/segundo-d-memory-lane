@@ -721,8 +721,16 @@
 
   document.getElementById("btn-salvar").addEventListener("click", async () => {
     if (document.activeElement && document.activeElement.isContentEditable) document.activeElement.blur();
+    if (!comGitHub() && janelaGitHub && !salvarSemGitHub) {
+      // Sem o GitHub conectado, o salvamento ficaria só neste navegador: oferece conectar antes.
+      depoisDeConectar = () => document.getElementById("btn-salvar").click();
+      abrirConectarGitHub("Para salvar para todo mundo ver, conecte o GitHub. Se cancelar, as alterações ficam guardadas só neste navegador.");
+      return;
+    }
     if (comGitHub()) {
       try {
+        // Fotos que ficaram guardadas dentro do conteúdo (rascunhos antigos) viram arquivos.
+        converterImagensEmbutidas(dados);
         // Só sobem as fotos e vídeos que continuam sendo usados no conteúdo.
         const json = JSON.stringify(dados);
         const usados = Array.from(pendentes.entries()).filter(([caminho]) => json.includes(caminho));
@@ -751,6 +759,7 @@
         }
       }
     }
+    salvarSemGitHub = false;
     try {
       await banco.gravar({ versaoBase: VERSAO_PUBLICADA, dados: dados });
       alterado = false;
@@ -770,6 +779,17 @@
     sessionStorage.removeItem(CHAVE_SESSAO);
     sairEdicao();
   });
+
+  function converterImagensEmbutidas(obj) {
+    Object.keys(obj).forEach((chave) => {
+      const valor = obj[chave];
+      if (typeof valor === "string" && valor.startsWith("data:image/") && valor.length > 200) {
+        obj[chave] = guardarPendente(dataUrlParaBlob(valor), "foto", "jpg");
+      } else if (valor && typeof valor === "object") {
+        converterImagensEmbutidas(valor);
+      }
+    });
+  }
 
   function textoDadosJs() {
     return "/*\n * Conteúdo do site. Este arquivo é gravado pelo botão \"Salvar e concluir\"\n" +
@@ -919,13 +939,24 @@
     if (botaoGitHub) botaoGitHub.textContent = comGitHub() ? "✓ GitHub conectado" : "🔑 Conectar GitHub";
   }
 
+  let depoisDeConectar = null;
+  let salvarSemGitHub = false;
+
+  function abrirConectarGitHub(aviso) {
+    janelaGitHub.querySelector(".erro").hidden = true;
+    const campoAviso = janelaGitHub.querySelector(".aviso-github");
+    campoAviso.textContent = aviso || "";
+    campoAviso.hidden = !aviso;
+    document.getElementById("token-github").value = "";
+    janelaGitHub.querySelector("[data-esquecer]").hidden = !comGitHub();
+    janelaGitHub.showModal();
+  }
+
   if (janelaGitHub && botaoGitHub) {
     atualizarBotaoGitHub();
     botaoGitHub.addEventListener("click", () => {
-      janelaGitHub.querySelector(".erro").hidden = true;
-      document.getElementById("token-github").value = "";
-      janelaGitHub.querySelector("[data-esquecer]").hidden = !comGitHub();
-      janelaGitHub.showModal();
+      depoisDeConectar = null;
+      abrirConectarGitHub("");
     });
     janelaGitHub.querySelector("form").addEventListener("submit", async (evento) => {
       evento.preventDefault();
@@ -935,9 +966,12 @@
       GitHub.salvarToken(valor);
       try {
         await GitHub.testar();
+        const seguir = depoisDeConectar;
+        depoisDeConectar = null;
         janelaGitHub.close();
         atualizarBotaoGitHub();
         mostrarMensagem("GitHub conectado. Agora o Salvar e concluir grava direto no site.");
+        if (seguir) seguir();
       } catch (e) {
         console.error(e);
         GitHub.esquecerToken();
@@ -946,7 +980,16 @@
         erro.hidden = false;
       }
     });
-    janelaGitHub.querySelector("[data-fechar]").addEventListener("click", () => janelaGitHub.close());
+    janelaGitHub.querySelector("[data-fechar]").addEventListener("click", () => {
+      const seguir = depoisDeConectar;
+      depoisDeConectar = null;
+      janelaGitHub.close();
+      if (seguir) {
+        // Cancelou: salva só neste navegador, como antes.
+        salvarSemGitHub = true;
+        seguir();
+      }
+    });
     janelaGitHub.querySelector("[data-esquecer]").addEventListener("click", () => {
       GitHub.esquecerToken();
       atualizarBotaoGitHub();

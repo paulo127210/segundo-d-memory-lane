@@ -262,6 +262,8 @@ body.editando .marco .ferramentas { top: 0; right: 0; }
 .titulo-pagina { font-family: var(--serifa); font-weight: 400; font-size: clamp(2.4rem, 6vw, 3.6rem); margin: 0; line-height: 1.1; }
 .descricao-pagina { color: var(--tinta-suave); margin: .6rem 0 0; }
 
+.janela .aviso-github { color: var(--terracota); font-weight: 600; }
+
 /* Cartinha depois do login */
 .janela.cartinha { max-width: 520px; padding: 1.4rem; background: transparent; box-shadow: none; }
 .cartinha-papel {
