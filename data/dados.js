@@ -333,7 +333,13 @@ window.DADOS = {
       "id": "al2",
       "titulo": "Melhores em Frequência",
       "descricao": "",
-      "fotos": []
+      "fotos": [
+        {
+          "id": "afmx3c1kbmbg5a",
+          "src": "img/enviados/foto-mx3c1kbltra2l.jpg",
+          "legenda": ""
+        }
+      ]
     },
     {
       "id": "al4",
