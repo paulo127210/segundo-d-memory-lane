@@ -1,7 +1,6 @@
 /*
- * Conteúdo do site. Este arquivo é gerado pelo botão "Baixar dados"
- * no modo de edição. Para publicar uma alteração, substitua este arquivo
- * pelo que você baixou e envie para o GitHub.
+ * Conteúdo do site. Este arquivo é gravado pelo botão "Salvar e concluir"
+ * (com o GitHub conectado) ou gerado pelo "Baixar dados" no modo de edição.
  */
 window.DADOS = {
   "escola": "Colégio Estadual Rodolpho Zaninelli",
@@ -337,14 +336,14 @@ window.DADOS = {
       "fotos": []
     },
     {
-      "id": "al3",
-      "titulo": "Festa Junina",
+      "id": "al4",
+      "titulo": "Interclasse",
       "descricao": "",
       "fotos": []
     },
     {
-      "id": "al4",
-      "titulo": "Interclasse",
+      "id": "al3",
+      "titulo": "Festa Junina",
       "descricao": "",
       "fotos": []
     },
