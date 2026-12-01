@@ -271,7 +271,7 @@ window.DADOS = {
     },
     {
       "id": "f3",
-      "texto": "A D não é só uma turma, é uma família.",
+      "texto": "Já pode chorar, ou ta cedo?",
       "autor": "Helena"
     },
     {
