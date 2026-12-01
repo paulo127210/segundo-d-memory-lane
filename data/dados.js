@@ -333,7 +333,14 @@ window.DADOS = {
       "id": "almx3cki0glqeg",
       "titulo": "Visita Técnica Ds II",
       "descricao": "Uma descrição curta.",
-      "fotos": []
+      "fotos": [
+        {
+          "id": "avmx4jvb5g4nvj",
+          "src": "img/enviados/video-mx4jvb5ewpe56.mp4",
+          "tipo": "video",
+          "legenda": ""
+        }
+      ]
     },
     {
       "id": "al4",
