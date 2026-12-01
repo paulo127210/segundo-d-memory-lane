@@ -73,14 +73,14 @@ window.DADOS = {
       "nome": "Anabelle",
       "apelido": "",
       "frase": "A talentosa da turma💗",
-      "foto": "img/alunos/anabelle.jpg"
+      "foto": "img/enviados/foto-mx59j9sh4btno.jpg"
     },
     {
       "id": "a2",
       "nome": "Anna Flávia",
       "apelido": "",
       "frase": "A casca - 1/2 da dupla 🍬",
-      "foto": "img/enviados/foto-mx4ksqi5dz2bi.jpg"
+      "foto": "img/enviados/foto-mx59j9svjgl6v.jpg"
     },
     {
       "id": "a3",
@@ -101,7 +101,7 @@ window.DADOS = {
       "nome": "Cauã",
       "apelido": "",
       "frase": "O que nunca perde o primeiro lugar",
-      "foto": "img/alunos/caua.jpg"
+      "foto": "img/enviados/foto-mx59j9t1xuac4.jpg"
     },
     {
       "id": "a6",
@@ -115,7 +115,7 @@ window.DADOS = {
       "nome": "Derick",
       "apelido": "",
       "frase": "o rei da bagunça",
-      "foto": "img/enviados/foto-mx4kt0lr39hk7.jpg"
+      "foto": "img/enviados/foto-mx59j9t4d475x.jpg"
     },
     {
       "id": "a8",
@@ -150,7 +150,7 @@ window.DADOS = {
       "nome": "Gabriel",
       "apelido": "",
       "frase": "O aleatório da turma",
-      "foto": ""
+      "foto": "img/enviados/foto-mx59j9t7zzk3j.jpg"
     },
     {
       "id": "a13",
@@ -164,7 +164,7 @@ window.DADOS = {
       "nome": "Kaio",
       "apelido": "",
       "frase": "O quietinho que fica na dele.",
-      "foto": ""
+      "foto": "img/enviados/foto-mx59j9t9601d2.jpg"
     },
     {
       "id": "a15",
@@ -206,14 +206,14 @@ window.DADOS = {
       "nome": "Matheus",
       "apelido": "",
       "frase": "O musico oficial",
-      "foto": ""
+      "foto": "img/enviados/foto-mx59j9td5ry8o.jpg"
     },
     {
       "id": "a21",
       "nome": "Miguel",
       "apelido": "",
       "frase": "O turista da sala",
-      "foto": ""
+      "foto": "img/enviados/foto-mx59j9tfdmsvk.jpg"
     },
     {
       "id": "a22",
