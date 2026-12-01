@@ -272,7 +272,7 @@ window.DADOS = {
     {
       "id": "f3",
       "texto": "Já pode chorar, ou ta cedo?",
-      "autor": "Helena"
+      "autor": "Maria"
     },
     {
       "id": "f4",
