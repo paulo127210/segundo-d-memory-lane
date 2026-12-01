@@ -97,14 +97,14 @@ window.DADOS = {
       "nome": "Barbara",
       "apelido": "",
       "frase": "A inquieta que movimenta a sala💗",
-      "foto": "img/alunos/barbara.jpg"
+      "foto": "img/enviados/foto-mx4k7g4vmibko.jpg"
     },
     {
       "id": "a4",
       "nome": "Bernardo",
       "apelido": "",
       "frase": "O resenhador oficial da sala",
-      "foto": "img/alunos/bernardo.jpg"
+      "foto": "img/enviados/foto-mx4kk9e9sk4me.jpg"
     },
     {
       "id": "a5",
@@ -118,7 +118,7 @@ window.DADOS = {
       "nome": "Daniel",
       "apelido": "",
       "frase": "O futuro campeão da sala🥊",
-      "foto": "img/alunos/daniel.jpg"
+      "foto": "img/enviados/foto-mx4ke01tlodh2.jpg"
     },
     {
       "id": "a7",
@@ -146,7 +146,7 @@ window.DADOS = {
       "nome": "Fabiana",
       "apelido": "",
       "frase": "a que lembra de tudo💗",
-      "foto": "img/alunos/fabiana.jpg"
+      "foto": "img/enviados/foto-mx4kbp5kn1jwg.jpg"
     },
     {
       "id": "a11",
@@ -181,7 +181,7 @@ window.DADOS = {
       "nome": "Kauê",
       "apelido": "",
       "frase": "Kauê, tranquilidade? Nunca ouviu falar",
-      "foto": ""
+      "foto": "img/enviados/foto-mx4k99a67ukll.jpg"
     },
     {
       "id": "a16",
@@ -230,14 +230,14 @@ window.DADOS = {
       "nome": "Pedro",
       "apelido": "",
       "frase": "o camisa 10",
-      "foto": ""
+      "foto": "img/enviados/foto-mx4kkqyp3xbtm.jpg"
     },
     {
       "id": "a23",
       "nome": "Richard",
       "apelido": "",
       "frase": "A divonica Brittany",
-      "foto": ""
+      "foto": "img/enviados/foto-mx4kkvzaibsle.jpg"
     },
     {
       "id": "a24",
