@@ -21,11 +21,6 @@ window.DADOS = {
   "cartinhaAssinatura": "com carinho, 2º Ano D",
   "galeria": [
     {
-      "id": "g-aniversario",
-      "src": "img/galeria-aniversario.jpg",
-      "legenda": "aniversário da Bia"
-    },
-    {
       "id": "g-visita",
       "src": "img/galeria-visita-tecnica.jpg",
       "legenda": "visita técnica Ds"
@@ -44,11 +39,6 @@ window.DADOS = {
       "id": "g-festa",
       "src": "img/galeria-festa-da-turma.jpg",
       "legenda": "festa da turma"
-    },
-    {
-      "id": "g-araucaria",
-      "src": "img/galeria-araucaria.jpg",
-      "legenda": "a nossa araucária."
     }
   ],
   "linhaDoTempo": [
@@ -194,7 +184,7 @@ window.DADOS = {
       "id": "a17",
       "nome": "Leandro",
       "apelido": "",
-      "frase": "O que é fan de anime",
+      "frase": "O que é fã de anime",
       "foto": ""
     },
     {
@@ -250,7 +240,7 @@ window.DADOS = {
       "id": "a25",
       "nome": "Guilherme",
       "apelido": "",
-      "frase": "O do chiclete",
+      "frase": "O traficante de chiclete",
       "foto": ""
     },
     {
@@ -264,7 +254,7 @@ window.DADOS = {
       "id": "a27",
       "nome": "Cassiano",
       "apelido": "",
-      "frase": "",
+      "frase": "O goleiro⚽",
       "foto": ""
     }
   ],
