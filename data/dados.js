@@ -365,7 +365,7 @@ window.DADOS = {
   "codigoHistorias": "muitas",
   "codigoFuturo": "ainda estamos escrevendo",
   "despedidaTitulo": "Até a próxima,",
-  "despedidaDestaque": "turma D",
+  "despedidaDestaque": "turma Ds",
   "despedidaTexto": "Que cada vez que você abrir esta página, o cheiro do recreio volte. Guardamos tudo com carinho — e com um toque de saudade.",
   "despedidaAssinatura": "com amor de quem vai sentir falta"
 };
