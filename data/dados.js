@@ -329,6 +329,11 @@ window.DADOS = {
           "src": "img/enviados/video-mx4jvb5ewpe56.mp4",
           "tipo": "video",
           "legenda": ""
+        },
+        {
+          "id": "afmx59wiay9x2k",
+          "src": "img/enviados/foto-mx59wiaykjgnl.jpg",
+          "legenda": ""
         }
       ]
     },
