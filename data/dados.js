@@ -90,7 +90,7 @@ window.DADOS = {
       "nome": "Anna Flávia",
       "apelido": "",
       "frase": "A casca - 1/2 da dupla 🍬",
-      "foto": "img/alunos/anna-flavia.jpg"
+      "foto": "img/enviados/foto-mx4ksqi5dz2bi.jpg"
     },
     {
       "id": "a3",
@@ -125,7 +125,7 @@ window.DADOS = {
       "nome": "Derick",
       "apelido": "",
       "frase": "o rei da bagunça",
-      "foto": "img/alunos/derick.jpg"
+      "foto": "img/enviados/foto-mx4kt0lr39hk7.jpg"
     },
     {
       "id": "a8",
@@ -139,7 +139,7 @@ window.DADOS = {
       "nome": "Ester Fernandes",
       "apelido": "",
       "frase": "E a bala - 1/2 da dupla 🍭",
-      "foto": "img/alunos/ester-fernandes.jpg"
+      "foto": "img/enviados/foto-mx4lspqvmo2sy.jpg"
     },
     {
       "id": "a10",
