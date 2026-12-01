@@ -143,7 +143,7 @@ window.DADOS = {
       "nome": "Gabrielle",
       "apelido": "",
       "frase": "A caprichosa que arrasa no trabalho📚",
-      "foto": ""
+      "foto": "img/enviados/foto-mx4rtfs5ys6v8.jpg"
     },
     {
       "id": "a12",
