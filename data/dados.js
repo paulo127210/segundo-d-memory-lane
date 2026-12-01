@@ -188,7 +188,7 @@ window.DADOS = {
       "nome": "Lavínia",
       "apelido": "",
       "frase": "A filmaker da sala📸",
-      "foto": ""
+      "foto": "img/enviados/foto-mx4kounq6g81o.jpg"
     },
     {
       "id": "a17",
