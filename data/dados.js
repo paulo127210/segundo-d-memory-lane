@@ -360,8 +360,8 @@ window.DADOS = {
       "fotos": []
     }
   ],
-  "cartaTitulo": "Uma carta para você",
-  "cartaTexto": "Que bom que você chegou! Este caderno guarda um pedacinho de cada um de nós. Aproveite.",
+  "cartaTitulo": "Uma pedacinho do 2°Ds",
+  "cartaTexto": "Que bom que você chegou! Este caderno guarda um pedacinhos de lembranças. Aproveite.",
   "codigoClasse": "Turma2D",
   "codigoAmizade": "true",
   "codigoMemorias": "infinitas",
