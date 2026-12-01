@@ -367,8 +367,8 @@ window.DADOS = {
       "fotos": []
     }
   ],
-  "cartaTitulo": "Uma pedacinho do 2°Ds",
-  "cartaTexto": "Que bom que você chegou! Este caderno guarda um pedacinhos de lembranças. Aproveite.",
+  "cartaTitulo": "Um pedacinho do 2°Ds",
+  "cartaTexto": "Que bom que você chegou! Este caderno guarda uns pedacinhos de lembranças. Aproveite.",
   "codigoClasse": "Turma2D",
   "codigoAmizade": "true",
   "codigoMemorias": "infinitas",
