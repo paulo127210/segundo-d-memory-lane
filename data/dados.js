@@ -276,8 +276,8 @@ window.DADOS = {
     },
     {
       "id": "f4",
-      "texto": "Vou guardar esse caderno pra sempre.",
-      "autor": "Ana Beatriz"
+      "texto": "@todos alguém tem carrinho de mão? Pego amanhã e devolvo amanhã",
+      "autor": "Miguel"
     },
     {
       "id": "f5",
