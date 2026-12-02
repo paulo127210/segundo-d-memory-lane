@@ -122,7 +122,7 @@ window.DADOS = {
       "nome": "Enzo",
       "apelido": "",
       "frase": "O hacker que ninguém entende💻",
-      "foto": "img/alunos/enzo.jpg"
+      "foto": "img/enviados/foto-mx608ekbgg13k.jpg"
     },
     {
       "id": "a9",
@@ -192,7 +192,7 @@ window.DADOS = {
       "nome": "Maria Elisa",
       "apelido": "",
       "frase": "a organizada oficial da sala✨",
-      "foto": ""
+      "foto": "img/enviados/foto-mx608m2yt81n0.jpg"
     },
     {
       "id": "a19",
