@@ -199,14 +199,14 @@ window.DADOS = {
       "nome": "Marcelo",
       "apelido": "",
       "frase": "O do TDH que vive no próprio mundo🌎",
-      "foto": ""
+      "foto": "img/enviados/foto-mx5ew7zuj5otd.jpg"
     },
     {
       "id": "a20",
       "nome": "Matheus",
       "apelido": "",
       "frase": "O musico oficial",
-      "foto": "img/enviados/foto-mx59j9td5ry8o.jpg"
+      "foto": "img/enviados/foto-mx5ew804guyh5.jpg"
     },
     {
       "id": "a21",
