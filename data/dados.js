@@ -255,7 +255,7 @@ window.DADOS = {
       "nome": "Cassiano",
       "apelido": "",
       "frase": "O goleiro⚽",
-      "foto": ""
+      "foto": "img/enviados/foto-mx5exp2bv3upi.jpg"
     }
   ],
   "frases": [
