@@ -100,7 +100,7 @@ window.DADOS = {
       "id": "a5",
       "nome": "Cauã",
       "apelido": "",
-      "frase": "O que nunca perde o primeiro lugar",
+      "frase": "Fala pouco, faz muito",
       "foto": "img/enviados/foto-mx59j9t1xuac4.jpg"
     },
     {
