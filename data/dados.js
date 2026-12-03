@@ -316,6 +316,11 @@ window.DADOS = {
           "id": "al1f4",
           "src": "img/visita-tecnica-4.jpg",
           "legenda": ""
+        },
+        {
+          "id": "afmx7lfukw9qoh",
+          "src": "img/enviados/foto-mx7lfuku782h3.jpg",
+          "legenda": ""
         }
       ]
     },
