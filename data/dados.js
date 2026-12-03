@@ -341,7 +341,14 @@ window.DADOS = {
       "id": "al4",
       "titulo": "Interclasse",
       "descricao": "",
-      "fotos": []
+      "fotos": [
+        {
+          "id": "avmx7l6dozv7q6",
+          "src": "img/enviados/video-mx7l6doxax6fq.mp4",
+          "tipo": "video",
+          "legenda": ""
+        }
+      ]
     },
     {
       "id": "al3",
