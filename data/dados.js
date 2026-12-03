@@ -339,6 +339,37 @@ window.DADOS = {
           "id": "afmx59wiay9x2k",
           "src": "img/enviados/foto-mx59wiaykjgnl.jpg",
           "legenda": ""
+        },
+        {
+          "id": "afmx7ljvicnz4j",
+          "src": "img/enviados/foto-mx7ljut1t145c.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7ljvicueyo",
+          "src": "img/enviados/foto-mx7ljuyxcx0b7.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7ljvicwqh9",
+          "src": "img/enviados/foto-mx7ljv4y0t081.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7ljvicc3b4",
+          "src": "img/enviados/foto-mx7ljvbi77qox.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "avmx7ljvichf2i",
+          "src": "img/enviados/video-mx7ljvccft2lm.mp4",
+          "tipo": "video",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7ljvic5zib",
+          "src": "img/enviados/foto-mx7ljvi937frw.jpg",
+          "legenda": ""
         }
       ]
     },
