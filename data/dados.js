@@ -443,7 +443,48 @@ window.DADOS = {
       "id": "al6",
       "titulo": "Outros momentos",
       "descricao": "",
-      "fotos": []
+      "fotos": [
+        {
+          "id": "afmx7m3qdc7o4e",
+          "src": "img/enviados/foto-mx7m3pqe94wl9.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7m3qdc3vlw",
+          "src": "img/enviados/foto-mx7m3ptilk3wg.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7m3qdcyhp6",
+          "src": "img/enviados/foto-mx7m3pwsuvwq3.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7m3qdcs4h1",
+          "src": "img/enviados/foto-mx7m3q0i8pz2s.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7m3qdci1jk",
+          "src": "img/enviados/foto-mx7m3q3geq51j.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7m3qdc8yud",
+          "src": "img/enviados/foto-mx7m3q5wyrh7z.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7m3qdcigv7",
+          "src": "img/enviados/foto-mx7m3q8l7ffn8.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7m3qdcm6gp",
+          "src": "img/enviados/foto-mx7m3qd6teajo.jpg",
+          "legenda": ""
+        }
+      ]
     }
   ],
   "cartaTitulo": "Um pedacinho do 2°Ds",
