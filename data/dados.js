@@ -185,7 +185,7 @@ window.DADOS = {
       "nome": "Leandro",
       "apelido": "",
       "frase": "O que é fã de anime",
-      "foto": ""
+      "foto": "img/enviados/foto-mx8wrd1klj2cl.jpg"
     },
     {
       "id": "a18",
@@ -234,7 +234,7 @@ window.DADOS = {
       "nome": "Victor",
       "apelido": "",
       "frase": "A caloteira Julia",
-      "foto": ""
+      "foto": "img/enviados/foto-mx8wp6mqubvz0.jpg"
     },
     {
       "id": "a25",
