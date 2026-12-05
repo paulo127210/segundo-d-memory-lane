@@ -503,7 +503,78 @@ window.DADOS = {
       "id": "almx8w7oakvq9w",
       "titulo": "Futebol⚽️",
       "descricao": "Uma descrição curta.",
-      "fotos": []
+      "fotos": [
+        {
+          "id": "afmxaycw7oosoh",
+          "src": "img/enviados/foto-mxaycw7ml6xce.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxaygi7izy39",
+          "src": "img/enviados/foto-mxaygfv33v6c8.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxaygi7iscsr",
+          "src": "img/enviados/foto-mxaygg5cue8sd.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxaygi7ilchz",
+          "src": "img/enviados/foto-mxayggegte0u7.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxaygi7iq9r9",
+          "src": "img/enviados/foto-mxayggn9krv9s.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxaygi7iuj7x",
+          "src": "img/enviados/foto-mxayggsqkd0md.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxaygi7ikiyr",
+          "src": "img/enviados/foto-mxayggwizqc4l.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxaygi7i9e1h",
+          "src": "img/enviados/foto-mxaygh0qw2f80.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxaygi7i9qn2",
+          "src": "img/enviados/foto-mxaygh5xkhq4q.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxaygi7iek3l",
+          "src": "img/enviados/foto-mxayghavqaogb.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxaygi7iymin",
+          "src": "img/enviados/foto-mxayghg8awg4m.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxaygi7iiitw",
+          "src": "img/enviados/foto-mxayghq45erf3.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxaygi7idq31",
+          "src": "img/enviados/foto-mxayghyfwuwh5.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxaygi7id568",
+          "src": "img/enviados/foto-mxaygi7fqzn0r.jpg",
+          "legenda": ""
+        }
+      ]
     }
   ],
   "cartaTitulo": "Um pedacinho do 2°Ds",
