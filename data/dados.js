@@ -377,7 +377,14 @@ window.DADOS = {
       "id": "al3",
       "titulo": "Festa Junina",
       "descricao": "",
-      "fotos": []
+      "fotos": [
+        {
+          "id": "avmxayanukoz5p",
+          "src": "img/enviados/video-mxayanudjkmg8.mp4",
+          "tipo": "video",
+          "legenda": ""
+        }
+      ]
     },
     {
       "id": "al4",
