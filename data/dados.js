@@ -32,7 +32,7 @@ window.DADOS = {
     },
     {
       "id": "g-fisica",
-      "src": "img/aula-fisica.jpg",
+      "src": "img/enviados/foto-mxdt5spfi2y70.jpg",
       "legenda": "aula de física"
     },
     {
