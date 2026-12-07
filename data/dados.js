@@ -21,6 +21,11 @@ window.DADOS = {
   "cartinhaAssinatura": "com carinho, 2º Ano D",
   "galeria": [
     {
+      "id": "g-visita",
+      "src": "img/enviados/foto-mxdsmxeua47j8.jpg",
+      "legenda": "visita técnica Ds"
+    },
+    {
       "id": "g-futebol",
       "src": "img/galeria-futebol.jpg",
       "legenda": "a gente ganhou!"
