@@ -515,11 +515,6 @@ window.DADOS = {
           "legenda": ""
         },
         {
-          "id": "afmxdvf04hmpwb",
-          "src": "img/enviados/foto-mxdvf04gtmzvb.jpg",
-          "legenda": ""
-        },
-        {
           "id": "afmxdvn2vv4myp",
           "src": "img/enviados/foto-mxdvn2sik8yv2.jpg",
           "legenda": ""
