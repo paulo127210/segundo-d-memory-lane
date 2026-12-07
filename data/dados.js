@@ -143,7 +143,7 @@ window.DADOS = {
       "nome": "Gabrielle",
       "apelido": "",
       "frase": "A caprichosa que arrasa no trabalho📚",
-      "foto": "img/enviados/foto-mx4rtfs5ys6v8.jpg"
+      "foto": "img/enviados/foto-mxdq66pvztfsr.jpg"
     },
     {
       "id": "a12",
@@ -157,7 +157,7 @@ window.DADOS = {
       "nome": "Jane",
       "apelido": "",
       "frase": "A quietinha da turma💗",
-      "foto": ""
+      "foto": "img/enviados/foto-mxdq66q2k3vpr.jpg"
     },
     {
       "id": "a14",
@@ -185,7 +185,7 @@ window.DADOS = {
       "nome": "Leandro",
       "apelido": "",
       "frase": "O que é fã de anime",
-      "foto": "img/enviados/foto-mx8wrd1klj2cl.jpg"
+      "foto": "img/enviados/foto-mxdq66q9snjgq.jpg"
     },
     {
       "id": "a18",
