@@ -444,7 +444,14 @@ window.DADOS = {
       "id": "al5",
       "titulo": "Final de ano",
       "descricao": "",
-      "fotos": []
+      "fotos": [
+        {
+          "id": "avmxds1qc900gs",
+          "src": "img/enviados/video-mxds1qc61imj3.mp4",
+          "tipo": "video",
+          "legenda": ""
+        }
+      ]
     },
     {
       "id": "al6",
