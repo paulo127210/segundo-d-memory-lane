@@ -27,7 +27,7 @@ window.DADOS = {
     },
     {
       "id": "g-futebol",
-      "src": "img/galeria-futebol.jpg",
+      "src": "img/enviados/foto-mxdsq9fled59d.jpg",
       "legenda": "a gente ganhou!"
     },
     {
