@@ -27,7 +27,7 @@ window.DADOS = {
     },
     {
       "id": "g-futebol",
-      "src": "img/galeria-futebol.jpg",
+      "src": "img/enviados/foto-mxdqoocpn4cjr.jpg",
       "legenda": "a gente ganhou!"
     },
     {
@@ -278,11 +278,6 @@ window.DADOS = {
       "id": "f4",
       "texto": "@todos alguém tem carrinho de mão? Pego amanhã e devolvo amanhã",
       "autor": "Miguel"
-    },
-    {
-      "id": "f5",
-      "texto": "Até o próximo recreio, turma.",
-      "autor": "Gustavo"
     }
   ],
   "albuns": [
@@ -383,6 +378,11 @@ window.DADOS = {
           "src": "img/enviados/video-mxayanudjkmg8.mp4",
           "tipo": "video",
           "legenda": ""
+        },
+        {
+          "id": "afmxdrjjzn6fj0",
+          "src": "img/enviados/foto-mxdrjjzlarb9r.jpg",
+          "legenda": ""
         }
       ]
     },
@@ -445,6 +445,65 @@ window.DADOS = {
       "titulo": "Final de ano",
       "descricao": "",
       "fotos": []
+    },
+    {
+      "id": "al6",
+      "titulo": "Outros momentos",
+      "descricao": "",
+      "fotos": [
+        {
+          "id": "afmx7m3qdc7o4e",
+          "src": "img/enviados/foto-mx7m3pqe94wl9.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7m3qdc3vlw",
+          "src": "img/enviados/foto-mx7m3ptilk3wg.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7m3qdcyhp6",
+          "src": "img/enviados/foto-mx7m3pwsuvwq3.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7m3qdcs4h1",
+          "src": "img/enviados/foto-mx7m3q0i8pz2s.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7m3qdci1jk",
+          "src": "img/enviados/foto-mx7m3q3geq51j.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7m3qdc8yud",
+          "src": "img/enviados/foto-mx7m3q5wyrh7z.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7m3qdcigv7",
+          "src": "img/enviados/foto-mx7m3q8l7ffn8.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7m3qdcm6gp",
+          "src": "img/enviados/foto-mx7m3qd6teajo.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "avmx8wk10su42c",
+          "src": "img/enviados/video-mx8wk10r2nyrs.mp4",
+          "tipo": "video",
+          "legenda": ""
+        },
+        {
+          "id": "avmxdqx8hkx4wv",
+          "src": "img/enviados/video-mxdqx8hhjxiol.mp4",
+          "tipo": "video",
+          "legenda": ""
+        }
+      ]
     },
     {
       "id": "almx8w7oakvq9w",
@@ -519,64 +578,6 @@ window.DADOS = {
         {
           "id": "afmxaygi7id568",
           "src": "img/enviados/foto-mxaygi7fqzn0r.jpg",
-          "legenda": ""
-        },
-        {
-          "id": "afmxdr5pxag93n",
-          "src": "img/enviados/foto-mxdr5pwfw848i.jpg",
-          "legenda": ""
-        }
-      ]
-    },
-    {
-      "id": "al6",
-      "titulo": "Outros momentos",
-      "descricao": "",
-      "fotos": [
-        {
-          "id": "afmx7m3qdc7o4e",
-          "src": "img/enviados/foto-mx7m3pqe94wl9.jpg",
-          "legenda": ""
-        },
-        {
-          "id": "afmx7m3qdc3vlw",
-          "src": "img/enviados/foto-mx7m3ptilk3wg.jpg",
-          "legenda": ""
-        },
-        {
-          "id": "afmx7m3qdcyhp6",
-          "src": "img/enviados/foto-mx7m3pwsuvwq3.jpg",
-          "legenda": ""
-        },
-        {
-          "id": "afmx7m3qdcs4h1",
-          "src": "img/enviados/foto-mx7m3q0i8pz2s.jpg",
-          "legenda": ""
-        },
-        {
-          "id": "afmx7m3qdci1jk",
-          "src": "img/enviados/foto-mx7m3q3geq51j.jpg",
-          "legenda": ""
-        },
-        {
-          "id": "afmx7m3qdc8yud",
-          "src": "img/enviados/foto-mx7m3q5wyrh7z.jpg",
-          "legenda": ""
-        },
-        {
-          "id": "afmx7m3qdcigv7",
-          "src": "img/enviados/foto-mx7m3q8l7ffn8.jpg",
-          "legenda": ""
-        },
-        {
-          "id": "afmx7m3qdcm6gp",
-          "src": "img/enviados/foto-mx7m3qd6teajo.jpg",
-          "legenda": ""
-        },
-        {
-          "id": "avmx8wk10su42c",
-          "src": "img/enviados/video-mx8wk10r2nyrs.mp4",
-          "tipo": "video",
           "legenda": ""
         }
       ]
