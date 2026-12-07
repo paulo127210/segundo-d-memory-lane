@@ -513,6 +513,21 @@ window.DADOS = {
           "id": "afmxdrq28pmulr",
           "src": "img/enviados/foto-mxdrq28j8rufv.jpg",
           "legenda": ""
+        },
+        {
+          "id": "afmxdvf04hmpwb",
+          "src": "img/enviados/foto-mxdvf04gtmzvb.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxdvn2vv4myp",
+          "src": "img/enviados/foto-mxdvn2sik8yv2.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxdvn2vva1le",
+          "src": "img/enviados/foto-mxdvn2vt5nr7b.jpg",
+          "legenda": ""
         }
       ]
     },
