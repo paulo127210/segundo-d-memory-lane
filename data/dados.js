@@ -27,7 +27,7 @@ window.DADOS = {
     },
     {
       "id": "g-futebol",
-      "src": "img/enviados/foto-mxdqoocpn4cjr.jpg",
+      "src": "img/galeria-futebol.jpg",
       "legenda": "a gente ganhou!"
     },
     {
@@ -278,6 +278,11 @@ window.DADOS = {
       "id": "f4",
       "texto": "@todos alguém tem carrinho de mão? Pego amanhã e devolvo amanhã",
       "autor": "Miguel"
+    },
+    {
+      "id": "f5",
+      "texto": "Até o próximo recreio, turma.",
+      "autor": "Gustavo"
     }
   ],
   "albuns": [
@@ -378,11 +383,6 @@ window.DADOS = {
           "src": "img/enviados/video-mxayanudjkmg8.mp4",
           "tipo": "video",
           "legenda": ""
-        },
-        {
-          "id": "afmxdrjjzn6fj0",
-          "src": "img/enviados/foto-mxdrjjzlarb9r.jpg",
-          "legenda": ""
         }
       ]
     },
@@ -426,6 +426,11 @@ window.DADOS = {
         {
           "id": "afmx7lbbxiva0a",
           "src": "img/enviados/foto-mx7lbbxgghunu.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmx7lc59xuyxr",
+          "src": "img/enviados/foto-mx7lc59v6tnlq.jpg",
           "legenda": ""
         },
         {
@@ -493,9 +498,13 @@ window.DADOS = {
           "legenda": ""
         },
         {
-          "id": "avmxdqx8hkx4wv",
-          "src": "img/enviados/video-mxdqx8hhjxiol.mp4",
-          "tipo": "video",
+          "id": "afmxdrq28pvrdf",
+          "src": "img/enviados/foto-mxdrq1o3fg5hf.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxdrq28pmulr",
+          "src": "img/enviados/foto-mxdrq28j8rufv.jpg",
           "legenda": ""
         }
       ]
