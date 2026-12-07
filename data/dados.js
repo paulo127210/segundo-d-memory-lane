@@ -28,7 +28,7 @@ window.DADOS = {
     {
       "id": "g-futebol",
       "src": "img/enviados/foto-mxdqoocpn4cjr.jpg",
-      "legenda": "a gente ganhou!"
+      "legenda": "a gente ganhou!  no cabo de guerra"
     },
     {
       "id": "g-fisica",
