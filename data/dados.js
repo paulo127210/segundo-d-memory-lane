@@ -523,6 +523,11 @@ window.DADOS = {
           "id": "afmxdvn2vva1le",
           "src": "img/enviados/foto-mxdvn2vt5nr7b.jpg",
           "legenda": ""
+        },
+        {
+          "id": "afmxdwafw9epxy",
+          "src": "img/enviados/foto-mxdwafw7nd2x7.jpg",
+          "legenda": ""
         }
       ]
     },
@@ -599,6 +604,21 @@ window.DADOS = {
         {
           "id": "afmxaygi7id568",
           "src": "img/enviados/foto-mxaygi7fqzn0r.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxdwbahevag1",
+          "src": "img/enviados/foto-mxdwbaaekxp57.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxdwbahearvn",
+          "src": "img/enviados/foto-mxdwbadr5138w.jpg",
+          "legenda": ""
+        },
+        {
+          "id": "afmxdwbahew8uu",
+          "src": "img/enviados/foto-mxdwbahd0ua4d.jpg",
           "legenda": ""
         }
       ]
