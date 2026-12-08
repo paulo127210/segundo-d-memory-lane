@@ -255,7 +255,7 @@ window.DADOS = {
     {
       "id": "amxerm8jt5s0a",
       "nome": "Luis",
-      "apelido": "apelido",
+      "apelido": "",
       "frase": "O Bodybuilder",
       "foto": "img/enviados/foto-mxernpxbl3ztd.jpg"
     }
