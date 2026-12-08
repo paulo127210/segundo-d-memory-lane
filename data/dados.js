@@ -278,11 +278,6 @@ window.DADOS = {
       "id": "f4",
       "texto": "@todos alguém tem carrinho de mão? Pego amanhã e devolvo amanhã",
       "autor": "Miguel"
-    },
-    {
-      "id": "f5",
-      "texto": "Até o próximo recreio, turma.",
-      "autor": "Gustavo"
     }
   ],
   "albuns": [
@@ -370,11 +365,6 @@ window.DADOS = {
           "id": "afmx7ljvic5zib",
           "src": "img/enviados/foto-mx7ljvi937frw.jpg",
           "legenda": ""
-        },
-        {
-          "id": "afmxemka6yrcu6",
-          "src": "img/enviados/foto-mxemka6v0tljp.jpg",
-          "legenda": ""
         }
       ]
     },
@@ -441,11 +431,6 @@ window.DADOS = {
         {
           "id": "afmx7leanvamk5",
           "src": "img/enviados/foto-mx7leanuxh2oj.jpg",
-          "legenda": ""
-        },
-        {
-          "id": "afmxemkjhtto5c",
-          "src": "img/enviados/foto-mxemkjhs1uz5j.jpg",
           "legenda": ""
         }
       ]
@@ -630,8 +615,20 @@ window.DADOS = {
           "id": "afmxdwbahew8uu",
           "src": "img/enviados/foto-mxdwbahd0ua4d.jpg",
           "legenda": ""
+        },
+        {
+          "id": "avmxemj3zd9s8d",
+          "src": "img/enviados/video-mxemj3zbv83vg.mp4",
+          "tipo": "video",
+          "legenda": ""
         }
       ]
+    },
+    {
+      "id": "almxemldnxvcl2",
+      "titulo": "Retrospectiva 2026",
+      "descricao": "Um pouco do nosso ano em 100 fotos.",
+      "fotos": []
     }
   ],
   "cartaTitulo": "Um pedacinho do 2°Ds",
