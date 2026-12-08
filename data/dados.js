@@ -524,7 +524,7 @@ window.DADOS = {
     {
       "id": "almx8w7oakvq9w",
       "titulo": "Futebol⚽️",
-      "descricao": "Uma descrição curta.",
+      "descricao": "",
       "fotos": [
         {
           "id": "afmxaycw7oosoh",
