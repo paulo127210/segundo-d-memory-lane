@@ -201,7 +201,7 @@ window.DADOS = {
       "nome": "Matheus",
       "apelido": "",
       "frase": "O musico oficial",
-      "foto": "img/enviados/foto-mx5ew804guyh5.jpg"
+      "foto": "img/enviados/foto-mxeqcml1c6skv.jpg"
     },
     {
       "id": "a21",
@@ -243,7 +243,7 @@ window.DADOS = {
       "nome": "Letícia",
       "apelido": "",
       "frase": "A pro gamer da sala",
-      "foto": ""
+      "foto": "img/enviados/foto-mxeqcmlg7d61h.jpg"
     },
     {
       "id": "a27",
