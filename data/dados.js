@@ -236,7 +236,7 @@ window.DADOS = {
       "nome": "Guilherme",
       "apelido": "",
       "frase": "O traficante de chiclete",
-      "foto": "img/enviados/foto-mx59k2qzekf7k.jpg"
+      "foto": "img/enviados/foto-mxes0qmzg0sin.jpg"
     },
     {
       "id": "a26",
