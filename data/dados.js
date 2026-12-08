@@ -180,7 +180,7 @@ window.DADOS = {
       "nome": "Leandro",
       "apelido": "",
       "frase": "O que é fã de anime",
-      "foto": "img/enviados/foto-mxdq66q9snjgq.jpg"
+      "foto": "img/enviados/foto-mxf2rcvl0ujf3.jpg"
     },
     {
       "id": "a18",
