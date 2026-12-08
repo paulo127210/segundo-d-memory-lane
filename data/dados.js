@@ -243,7 +243,7 @@ window.DADOS = {
       "nome": "Letícia",
       "apelido": "",
       "frase": "A pro gamer da sala",
-      "foto": ""
+      "foto": "img/enviados/foto-mxeqiy822rk9d.jpg"
     },
     {
       "id": "a27",
@@ -372,11 +372,6 @@ window.DADOS = {
           "id": "avmxayanukoz5p",
           "src": "img/enviados/video-mxayanudjkmg8.mp4",
           "tipo": "video",
-          "legenda": ""
-        },
-        {
-          "id": "afmxeqgblxt965",
-          "src": "img/enviados/foto-mxeqgblwrw8p2.jpg",
           "legenda": ""
         }
       ]
