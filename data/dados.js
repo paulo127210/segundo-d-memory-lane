@@ -53,7 +53,7 @@ window.DADOS = {
       "id": "t3",
       "data": "novembro",
       "titulo": "Campeonato de futebol/Interclasse",
-      "texto": "A final que ninguém esperava, e a torcida que virou o jogo ( no cabo de guerra )"
+      "texto": "A final que ninguém esperava, e a torcida que virou o jogo ( no cabo de guerra )."
     },
     {
       "id": "t4",
