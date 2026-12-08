@@ -201,7 +201,7 @@ window.DADOS = {
       "nome": "Matheus",
       "apelido": "",
       "frase": "O musico oficial",
-      "foto": "img/enviados/foto-mxeqcml1c6skv.jpg"
+      "foto": "img/enviados/foto-mx5ew804guyh5.jpg"
     },
     {
       "id": "a21",
@@ -243,7 +243,7 @@ window.DADOS = {
       "nome": "Letícia",
       "apelido": "",
       "frase": "A pro gamer da sala",
-      "foto": "img/enviados/foto-mxeqcmlg7d61h.jpg"
+      "foto": ""
     },
     {
       "id": "a27",
@@ -623,7 +623,14 @@ window.DADOS = {
       "id": "almxemldnxvcl2",
       "titulo": "Retrospectiva 2026",
       "descricao": "Um pouco do nosso ano em 100 fotos.",
-      "fotos": []
+      "fotos": [
+        {
+          "id": "avmxeqchekepn4",
+          "src": "img/enviados/video-mxeqcheiyic1x.mp4",
+          "tipo": "video",
+          "legenda": ""
+        }
+      ]
     }
   ],
   "cartaTitulo": "Um pedacinho do 2°Ds",
