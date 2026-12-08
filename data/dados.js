@@ -53,7 +53,7 @@ window.DADOS = {
       "id": "t3",
       "data": "novembro",
       "titulo": "Campeonato de futebol/Interclasse",
-      "texto": "A final que ninguém esperava, e a torcida que virou o jogo ( no cabo de guerra )."
+      "texto": "A final que ninguém esperava, e a torcida que virou o jogo."
     },
     {
       "id": "t4",
@@ -251,6 +251,13 @@ window.DADOS = {
       "apelido": "",
       "frase": "O goleiro⚽",
       "foto": "img/enviados/foto-mx5exp2bv3upi.jpg"
+    },
+    {
+      "id": "amxerm8jt5s0a",
+      "nome": "Luis",
+      "apelido": "apelido",
+      "frase": "O Bodybuilder",
+      "foto": "img/enviados/foto-mxernpxbl3ztd.jpg"
     }
   ],
   "frases": [
@@ -523,12 +530,6 @@ window.DADOS = {
           "id": "afmxdwafw9epxy",
           "src": "img/enviados/foto-mxdwafw7nd2x7.jpg",
           "legenda": ""
-        },
-        {
-          "id": "avmxerlqj2zuun",
-          "src": "img/enviados/video-mxerlqj20jzsy.mp4",
-          "tipo": "video",
-          "legenda": ""
         }
       ]
     },
@@ -634,14 +635,7 @@ window.DADOS = {
       "id": "almxemldnxvcl2",
       "titulo": "Retrospectiva 2026",
       "descricao": "Um pouco do nosso ano em 100 fotos.",
-      "fotos": [
-        {
-          "id": "avmxerbd7n9q1e",
-          "src": "img/enviados/video-mxerbd7lhngpj.mp4",
-          "tipo": "video",
-          "legenda": ""
-        }
-      ]
+      "fotos": []
     }
   ],
   "cartaTitulo": "Um pedacinho do 2°Ds",
