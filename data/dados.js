@@ -34,11 +34,6 @@ window.DADOS = {
       "id": "g-fisica",
       "src": "img/enviados/foto-mxdt5spfi2y70.jpg",
       "legenda": "aula de física"
-    },
-    {
-      "id": "g-festa",
-      "src": "img/galeria-festa-da-turma.jpg",
-      "legenda": "festa da turma"
     }
   ],
   "linhaDoTempo": [
