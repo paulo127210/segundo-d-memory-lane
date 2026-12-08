@@ -201,7 +201,7 @@ window.DADOS = {
       "nome": "Matheus",
       "apelido": "",
       "frase": "O musico oficial",
-      "foto": "img/enviados/foto-mxeqjwzjdp0if.jpg"
+      "foto": "img/enviados/foto-mxerpbso1clls.jpg"
     },
     {
       "id": "a21",
