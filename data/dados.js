@@ -628,7 +628,14 @@ window.DADOS = {
       "id": "almxemldnxvcl2",
       "titulo": "Retrospectiva 2026",
       "descricao": "Um pouco do nosso ano em 100 fotos.",
-      "fotos": []
+      "fotos": [
+        {
+          "id": "avmxerbd7n9q1e",
+          "src": "img/enviados/video-mxerbd7lhngpj.mp4",
+          "tipo": "video",
+          "legenda": ""
+        }
+      ]
     }
   ],
   "cartaTitulo": "Um pedacinho do 2°Ds",
