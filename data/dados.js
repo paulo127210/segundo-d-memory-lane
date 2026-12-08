@@ -373,6 +373,11 @@ window.DADOS = {
           "src": "img/enviados/video-mxayanudjkmg8.mp4",
           "tipo": "video",
           "legenda": ""
+        },
+        {
+          "id": "afmxeqgblxt965",
+          "src": "img/enviados/foto-mxeqgblwrw8p2.jpg",
+          "legenda": ""
         }
       ]
     },
@@ -623,14 +628,7 @@ window.DADOS = {
       "id": "almxemldnxvcl2",
       "titulo": "Retrospectiva 2026",
       "descricao": "Um pouco do nosso ano em 100 fotos.",
-      "fotos": [
-        {
-          "id": "avmxeqchekepn4",
-          "src": "img/enviados/video-mxeqcheiyic1x.mp4",
-          "tipo": "video",
-          "legenda": ""
-        }
-      ]
+      "fotos": []
     }
   ],
   "cartaTitulo": "Um pedacinho do 2°Ds",
