@@ -615,6 +615,12 @@ window.DADOS = {
           "id": "afmxdwbahew8uu",
           "src": "img/enviados/foto-mxdwbahd0ua4d.jpg",
           "legenda": ""
+        },
+        {
+          "id": "avmxemj3zd9s8d",
+          "src": "img/enviados/video-mxemj3zbv83vg.mp4",
+          "tipo": "video",
+          "legenda": ""
         }
       ]
     }
