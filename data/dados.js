@@ -278,11 +278,6 @@ window.DADOS = {
       "id": "f4",
       "texto": "@todos alguém tem carrinho de mão? Pego amanhã e devolvo amanhã",
       "autor": "Miguel"
-    },
-    {
-      "id": "f5",
-      "texto": "Até o próximo recreio, turma.",
-      "autor": "Gustavo"
     }
   ],
   "albuns": [
