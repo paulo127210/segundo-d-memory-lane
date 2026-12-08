@@ -523,6 +523,12 @@ window.DADOS = {
           "id": "afmxdwafw9epxy",
           "src": "img/enviados/foto-mxdwafw7nd2x7.jpg",
           "legenda": ""
+        },
+        {
+          "id": "avmxerlqj2zuun",
+          "src": "img/enviados/video-mxerlqj20jzsy.mp4",
+          "tipo": "video",
+          "legenda": ""
         }
       ]
     },
