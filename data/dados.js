@@ -201,7 +201,7 @@ window.DADOS = {
       "nome": "Matheus",
       "apelido": "",
       "frase": "O musico oficial",
-      "foto": "img/enviados/foto-mxeqjjiyxrk3c.jpg"
+      "foto": "img/enviados/foto-mxeqjwzjdp0if.jpg"
     },
     {
       "id": "a21",
@@ -243,7 +243,7 @@ window.DADOS = {
       "nome": "Letícia",
       "apelido": "",
       "frase": "A pro gamer da sala",
-      "foto": "img/enviados/foto-mxeqiy822rk9d.jpg"
+      "foto": "img/enviados/foto-mxeqjstu7sv1c.jpg"
     },
     {
       "id": "a27",
@@ -372,6 +372,11 @@ window.DADOS = {
           "id": "avmxayanukoz5p",
           "src": "img/enviados/video-mxayanudjkmg8.mp4",
           "tipo": "video",
+          "legenda": ""
+        },
+        {
+          "id": "afmxeqgblxt965",
+          "src": "img/enviados/foto-mxeqgblwrw8p2.jpg",
           "legenda": ""
         }
       ]
