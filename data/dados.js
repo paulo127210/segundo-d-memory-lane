@@ -64,8 +64,80 @@ window.DADOS = {
       "texto": "Saudades antes mesmo de começar as férias."
     }
   ],
-  "equipe": [],
-  "professores": [],
+  "equipe": [
+    {
+      "id": "pmxhwa0mpenoy",
+      "nome": "RAQUEL",
+      "apelido": "DIretora",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": ""
+    },
+    {
+      "id": "pmxhwauyl4e2q",
+      "nome": "Vânia",
+      "apelido": "Diretora",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": ""
+    },
+    {
+      "id": "pmxhwc4fjuo70",
+      "nome": "Claudia",
+      "apelido": "Diretora",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": ""
+    },
+    {
+      "id": "pmxhwcr2y6bda",
+      "nome": "Guilherme",
+      "apelido": "Coordenado",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": ""
+    },
+    {
+      "id": "pmxhwd9sathhg",
+      "nome": "Angela",
+      "apelido": "Pedagoga",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": ""
+    }
+  ],
+  "professores": [
+    {
+      "id": "pmxhw4e6sv5zp",
+      "nome": "Paulo",
+      "apelido": "BANCO DE DADO",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": ""
+    },
+    {
+      "id": "pmxhw7exo45tf",
+      "nome": "Paulo",
+      "apelido": "Programação Back-End",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": ""
+    },
+    {
+      "id": "pmxhw84om5epq",
+      "nome": "PAULO",
+      "apelido": "Programação Front-End",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": ""
+    },
+    {
+      "id": "pmxhw8usg5yxe",
+      "nome": "Nome",
+      "apelido": "Matemática",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": ""
+    },
+    {
+      "id": "pmxhw9cda0wb5",
+      "nome": "Nome",
+      "apelido": "Hostóriia",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": ""
+    }
+  ],
   "turma": [
     {
       "id": "a1",
