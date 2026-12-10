@@ -1,13 +1,13 @@
 # Caderno de Memórias do 2º Ano D
 
-Site do 2º Ano D do Colégio Estadual Rodolpho Zaninelli. Ele reúne uma carta de boas-vindas, galeria de fotos, linha do tempo, turma, frases, uma página só de álbuns (com fotos e vídeos) e uma despedida com o código Turma2D.java. Foi feito com HTML, CSS e JavaScript, sem precisar instalar nada. Tudo fica guardado neste repositório do GitHub e a Vercel publica sozinha.
+Site do 2º Ano D do Colégio Estadual Rodolpho Zaninelli. Ele reúne uma carta de boas-vindas, galeria de fotos, linha do tempo, equipe da escola, professores, turma, frases, uma página só de álbuns (com fotos e vídeos) e uma despedida com o código Turma2D.java. Foi feito com HTML, CSS e JavaScript, sem precisar instalar nada. Tudo fica guardado neste repositório do GitHub e a Vercel publica sozinha.
 
 Quem entra com o e-mail @escola.pr.gov.br vê uma cartinha logo depois de entrar. O que é salvo pelo modo de edição (textos, fotos e vídeos) vai direto para o GitHub e aparece para todo mundo.
 
 ## Estrutura
 
 ```
-index.html        página principal (capa, carta, galeria, linha do tempo, turma, frases, despedida)
+index.html        página principal (capa, carta, galeria, linha do tempo, equipe, professores, turma, frases, despedida)
 albuns.html       página só dos álbuns (aba "Álbuns" do menu)
 css/style.css     visual (cores, fontes, layout)
 js/config.js      senha de edição, tamanho das fotos, repositório do GitHub e domínio do e-mail
@@ -30,6 +30,10 @@ Se clicar em **Salvar e concluir** sem o GitHub conectado, o site pede o token a
 O token fica guardado só no navegador de quem colou e nunca vai para o código. Não compartilhe o token. Para tirar de um navegador, abra **Conectar GitHub** e clique em **Desconectar**.
 
 Vídeos: MP4 de até 50 MB (o GitHub recusa arquivos acima de 100 MB). Vídeos só podem ser enviados com o GitHub conectado.
+
+## Equipe da escola e professores
+
+Antes da turma há duas áreas com cartões iguais aos dos alunos: uma para diretores, pedagogos e coordenadores e outra para professores. Para preencher, entre em **Editar**, clique em **+ Adicionar diretor, pedagogo ou coordenador** ou **+ Adicionar professor**, escreva nome, cargo ou matéria e frase, clique na foto para escolher a imagem e use **Salvar e concluir**. No `data/dados.js` elas ficam nas listas `equipe` e `professores`.
 
 ## Cadastro de acesso e cartinha
 

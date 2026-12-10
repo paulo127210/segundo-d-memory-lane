@@ -13,6 +13,8 @@ window.DADOS = {
   "fotoCapa": "img/turma-capa.jpg",
   "tituloGaleria": "Fotos que ficaram",
   "tituloLinha": "O ano, mês a mês",
+  "tituloEquipe": "Diretores, pedagogos e coordenadores",
+  "tituloProfessores": "Nossos professores",
   "tituloTurma": "A turma",
   "tituloFrases": "Frases que a gente não esquece",
   "tituloAlbuns": "Álbuns da turma",
@@ -62,6 +64,8 @@ window.DADOS = {
       "texto": "Saudades antes mesmo de começar as férias."
     }
   ],
+  "equipe": [],
+  "professores": [],
   "turma": [
     {
       "id": "a1",

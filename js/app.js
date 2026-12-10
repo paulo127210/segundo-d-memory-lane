@@ -16,7 +16,7 @@
   const DOMINIO = (CONFIG.DOMINIO_EMAIL || "escola.pr.gov.br").toLowerCase();
   const CHAVE_EMAIL = "segundoD.email";
   const CHAVE_SESSAO = "segundoD.logado";
-  const LISTAS = ["galeria", "linhaDoTempo", "turma", "frases", "albuns"];
+  const LISTAS = ["galeria", "linhaDoTempo", "equipe", "professores", "turma", "frases", "albuns"];
 
   let dados = clonar(window.DADOS || {});
   const VERSAO_PUBLICADA = resumoTexto(JSON.stringify(window.DADOS || {}));
@@ -171,7 +171,37 @@
     return el("button", { type: "button", classe: "adicionar", texto: "+ " + texto, onclick: acao });
   }
 
+  // Cartões da equipe da escola e dos professores, iguais aos dos alunos.
+  // O campo "apelido" guarda o cargo ou a matéria.
+  function desenharPessoas(container, lista, textoBotao, cargo) {
+    (dados[lista] || []).forEach((pessoa, i) => {
+      container.appendChild(
+        el("article", { classe: "aluno", "data-id": pessoa.id }, [
+          ferramentas(lista, i),
+          el("img", { src: fonteImagem(pessoa.foto), alt: "Foto de " + (pessoa.nome || "pessoa"), loading: "lazy", "data-item-imagem": "foto" }),
+          campoItem("h3", pessoa, "nome"),
+          campoItem("p", pessoa, "apelido", "apelido"),
+          campoItem("p", pessoa, "frase", "frase-aluno")
+        ])
+      );
+    });
+    if (!(dados[lista] || []).length) container.appendChild(el("p", { classe: "vazio", texto: "Ninguém cadastrado ainda." }));
+    return botaoAdicionar(textoBotao, () => {
+      dados[lista].push({ id: novoId("p"), nome: "Nome", apelido: cargo, frase: "Uma frase sobre a pessoa.", foto: "" });
+      marcarAlterado();
+      desenharListas();
+    });
+  }
+
   const desenhistas = {
+    equipe(container) {
+      return desenharPessoas(container, "equipe", "Adicionar diretor, pedagogo ou coordenador", "cargo");
+    },
+
+    professores(container) {
+      return desenharPessoas(container, "professores", "Adicionar professor", "matéria");
+    },
+
     galeria(container) {
       const fotos = dados.galeria || [];
       fotos.forEach((foto, i) => {
