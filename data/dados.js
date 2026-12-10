@@ -668,8 +668,14 @@ window.DADOS = {
     {
       "id": "almxgudrpnt5lj",
       "titulo": "✒️. Discursos",
-      "descricao": "Uma descrição curta.",
-      "fotos": []
+      "descricao": "Alguns discursos para o segundo Ds",
+      "fotos": [
+        {
+          "id": "afmxgufzxqksju",
+          "src": "img/enviados/foto-mxgufzxpm2p4x.jpg",
+          "legenda": ""
+        }
+      ]
     }
   ],
   "cartaTitulo": "Um pedacinho do 2°Ds",
