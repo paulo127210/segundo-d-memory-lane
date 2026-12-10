@@ -664,6 +664,12 @@ window.DADOS = {
           "legenda": ""
         }
       ]
+    },
+    {
+      "id": "almxgudrpnt5lj",
+      "titulo": "✒️. Discursos",
+      "descricao": "Uma descrição curta.",
+      "fotos": []
     }
   ],
   "cartaTitulo": "Um pedacinho do 2°Ds",
