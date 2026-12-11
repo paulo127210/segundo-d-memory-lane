@@ -107,21 +107,21 @@ window.DADOS = {
       "nome": "Paulo",
       "apelido": "BANCO DE DADO",
       "frase": "Uma frase sobre a pessoa.",
-      "foto": ""
+      "foto": "img/enviados/foto-mxiblkcnpf1tl.jpg"
     },
     {
       "id": "pmxhw7exo45tf",
       "nome": "Paulo",
       "apelido": "Programação Back-End",
       "frase": "Uma frase sobre a pessoa.",
-      "foto": ""
+      "foto": "img/enviados/foto-mxiblzbpwroa1.jpg"
     },
     {
       "id": "pmxhw84om5epq",
-      "nome": "PAULO",
+      "nome": "Paulo",
       "apelido": "Programação Front-End",
       "frase": "Uma frase sobre a pessoa.",
-      "foto": ""
+      "foto": "img/enviados/foto-mxibmdmvcvstl.jpg"
     },
     {
       "id": "pmxhw8usg5yxe",
