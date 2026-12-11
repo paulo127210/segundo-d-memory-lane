@@ -113,14 +113,14 @@ window.DADOS = {
       "id": "pmxhw7exo45tf",
       "nome": "Paulo",
       "apelido": "Programação Back-End",
-      "frase": "Aprenda Java e Python.",
+      "frase": "Uma frase sobre a pessoa.",
       "foto": "img/enviados/foto-mxiblzbpwroa1.jpg"
     },
     {
       "id": "pmxhw84om5epq",
       "nome": "Paulo",
       "apelido": "Programação Front-End",
-      "frase": "Uma frase sobre a pessoa.",
+      "frase": "Aprenda Java e Python.",
       "foto": "img/enviados/foto-mxibmdmvcvstl.jpg"
     },
     {
