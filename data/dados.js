@@ -143,6 +143,13 @@ window.DADOS = {
       "apelido": "Português",
       "frase": "Uma frase sobre a pessoa.",
       "foto": ""
+    },
+    {
+      "id": "pmxiy9rxa8i3l",
+      "nome": "Thainá",
+      "apelido": "Matemática Financeira",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": ""
     }
   ],
   "turma": [
