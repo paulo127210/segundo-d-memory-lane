@@ -68,7 +68,7 @@ window.DADOS = {
     {
       "id": "pmxhwa0mpenoy",
       "nome": "RAQUEL",
-      "apelido": "DIretora",
+      "apelido": "Diretora",
       "frase": "Uma frase sobre a pessoa.",
       "foto": ""
     },
@@ -89,7 +89,7 @@ window.DADOS = {
     {
       "id": "pmxhwcr2y6bda",
       "nome": "Guilherme",
-      "apelido": "Coordenado",
+      "apelido": "Coordenador",
       "frase": "Uma frase sobre a pessoa.",
       "foto": ""
     },
