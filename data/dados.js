@@ -106,7 +106,7 @@ window.DADOS = {
       "id": "pmxhw4e6sv5zp",
       "nome": "Paulo",
       "apelido": "BANCO DE DADO",
-      "frase": "Você tem que aprender pelo menos Banco de Dados.",
+      "frase": "Vocês tem que aprender pelo menos Banco de Dados.",
       "foto": "img/enviados/foto-mxiblkcnpf1tl.jpg"
     },
     {
