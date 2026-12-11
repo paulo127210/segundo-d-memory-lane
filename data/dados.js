@@ -67,8 +67,8 @@ window.DADOS = {
   "equipe": [
     {
       "id": "pmxhwa0mpenoy",
-      "nome": "Raquel",
-      "apelido": "Diretora",
+      "nome": "RAQUEL",
+      "apelido": "DIretora",
       "frase": "Uma frase sobre a pessoa.",
       "foto": ""
     },
@@ -89,7 +89,7 @@ window.DADOS = {
     {
       "id": "pmxhwcr2y6bda",
       "nome": "Guilherme",
-      "apelido": "Coordenador",
+      "apelido": "Coordenado",
       "frase": "Uma frase sobre a pessoa.",
       "foto": ""
     },
@@ -105,7 +105,7 @@ window.DADOS = {
     {
       "id": "pmxhw4e6sv5zp",
       "nome": "Paulo",
-      "apelido": "Banco de Dados",
+      "apelido": "BANCO DE DADO",
       "frase": "Você tem que aprender pelo menos Banco de Dados.",
       "foto": "img/enviados/foto-mxiblkcnpf1tl.jpg"
     },
@@ -133,7 +133,7 @@ window.DADOS = {
     {
       "id": "pmxhw9cda0wb5",
       "nome": "Nome",
-      "apelido": "História",
+      "apelido": "Hostóriia",
       "frase": "Uma frase sobre a pessoa.",
       "foto": ""
     }
