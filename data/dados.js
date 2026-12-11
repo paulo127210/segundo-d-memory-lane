@@ -105,7 +105,7 @@ window.DADOS = {
     {
       "id": "pmxhw4e6sv5zp",
       "nome": "Paulo",
-      "apelido": "BANCO DE DADO",
+      "apelido": "BANCO DE DADOS",
       "frase": "Vocês tem que aprender pelo menos Banco de Dados.",
       "foto": "img/enviados/foto-mxiblkcnpf1tl.jpg"
     },
@@ -134,6 +134,13 @@ window.DADOS = {
       "id": "pmxhw9cda0wb5",
       "nome": "Nome",
       "apelido": "Hostóriia",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": ""
+    },
+    {
+      "id": "pmxiy6dfi4s4f",
+      "nome": "Suenia",
+      "apelido": "Português",
       "frase": "Uma frase sobre a pessoa.",
       "foto": ""
     }
