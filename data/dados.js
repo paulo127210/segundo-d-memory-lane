@@ -98,7 +98,7 @@ window.DADOS = {
       "nome": "Angela",
       "apelido": "Pedagoga",
       "frase": "Uma frase sobre a pessoa.",
-      "foto": ""
+      "foto": "img/enviados/foto-mxixjbxbct2oc.jpg"
     }
   ],
   "professores": [
