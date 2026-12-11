@@ -133,23 +133,44 @@ window.DADOS = {
     {
       "id": "pmxhw9cda0wb5",
       "nome": "Nome",
-      "apelido": "Hostóriia",
+      "apelido": "História",
       "frase": "Uma frase sobre a pessoa.",
       "foto": ""
     },
     {
-      "id": "pmxiy6dfi4s4f",
+      "id": "pmxixlj6bbay8",
       "nome": "Suenia",
       "apelido": "Português",
       "frase": "Uma frase sobre a pessoa.",
       "foto": ""
     },
     {
-      "id": "pmxiy9rxa8i3l",
+      "id": "pmxixptwhzutn",
       "nome": "Thainá",
       "apelido": "Matemática Financeira",
       "frase": "Uma frase sobre a pessoa.",
       "foto": ""
+    },
+    {
+      "id": "pmxixr7du4bv4",
+      "nome": "Thiago",
+      "apelido": "Física",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": ""
+    },
+    {
+      "id": "pmxixrymirkb1",
+      "nome": "Eduardo",
+      "apelido": "Inglês",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": ""
+    },
+    {
+      "id": "pmxixsld2wlnh",
+      "nome": "Kathelen",
+      "apelido": "Inovação tecnológica e empreendedorismo",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": "img/enviados/foto-mxiyqax1l8v00.jpg"
     }
   ],
   "turma": [
