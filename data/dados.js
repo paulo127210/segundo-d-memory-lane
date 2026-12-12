@@ -171,6 +171,13 @@ window.DADOS = {
       "apelido": "Inovação tecnológica e empreendedorismo",
       "frase": "Uma frase sobre a pessoa.",
       "foto": "img/enviados/foto-mxiyqax1l8v00.jpg"
+    },
+    {
+      "id": "pmxkl1pev1jpa",
+      "nome": "José",
+      "apelido": "Educação física",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": ""
     }
   ],
   "turma": [
