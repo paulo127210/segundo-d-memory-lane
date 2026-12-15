@@ -163,7 +163,7 @@ window.DADOS = {
       "nome": "Eduardo",
       "apelido": "Inglês",
       "frase": "Uma frase sobre a pessoa.",
-      "foto": ""
+      "foto": "img/enviados/foto-mxpbhmb3rbkml.jpg"
     },
     {
       "id": "pmxixsld2wlnh",
