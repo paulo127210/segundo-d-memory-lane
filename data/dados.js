@@ -178,6 +178,13 @@ window.DADOS = {
       "apelido": "Educação física",
       "frase": "Uma frase sobre a pessoa.",
       "foto": "img/enviados/foto-mxq09m42cehze.jpg"
+    },
+    {
+      "id": "pmxq0isn801fv",
+      "nome": "Nome",
+      "apelido": "Sociologia",
+      "frase": "Uma frase sobre a pessoa.",
+      "foto": ""
     }
   ],
   "turma": [
