@@ -91,7 +91,7 @@ window.DADOS = {
       "nome": "Guilherme",
       "apelido": "Coordenador",
       "frase": "Uma frase sobre a pessoa.",
-      "foto": ""
+      "foto": "img/enviados/foto-mxq0d082allon.jpg"
     },
     {
       "id": "pmxhwd9sathhg",
