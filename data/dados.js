@@ -181,7 +181,7 @@ window.DADOS = {
     },
     {
       "id": "pmxq0isn801fv",
-      "nome": "Nome",
+      "nome": "Pamela",
       "apelido": "Sociologia",
       "frase": "Uma frase sobre a pessoa.",
       "foto": ""
