@@ -67,7 +67,7 @@ window.DADOS = {
   "equipe": [
     {
       "id": "pmxhwa0mpenoy",
-      "nome": "RAQUEL",
+      "nome": "Raquel",
       "apelido": "Diretora",
       "frase": "Uma frase sobre a pessoa.",
       "foto": "img/enviados/foto-mxq13aj51xbqn.jpg"
