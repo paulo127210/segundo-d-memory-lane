@@ -70,21 +70,21 @@ window.DADOS = {
       "nome": "RAQUEL",
       "apelido": "Diretora",
       "frase": "Uma frase sobre a pessoa.",
-      "foto": ""
+      "foto": "img/enviados/foto-mxq13aj51xbqn.jpg"
     },
     {
       "id": "pmxhwauyl4e2q",
       "nome": "Vânia",
       "apelido": "Diretora",
       "frase": "Uma frase sobre a pessoa.",
-      "foto": ""
+      "foto": "img/enviados/foto-mxq13ft8a3w03.jpg"
     },
     {
       "id": "pmxhwc4fjuo70",
       "nome": "Claudia",
       "apelido": "Diretora",
       "frase": "Uma frase sobre a pessoa.",
-      "foto": ""
+      "foto": "img/enviados/foto-mxq13maokcixm.jpg"
     },
     {
       "id": "pmxhwcr2y6bda",
