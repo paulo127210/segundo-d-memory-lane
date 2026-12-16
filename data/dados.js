@@ -174,10 +174,10 @@ window.DADOS = {
     },
     {
       "id": "pmxkl1pev1jpa",
-      "nome": "José",
+      "nome": "José Acir",
       "apelido": "Educação física",
       "frase": "Uma frase sobre a pessoa.",
-      "foto": ""
+      "foto": "img/enviados/foto-mxq09m42cehze.jpg"
     }
   ],
   "turma": [
