@@ -184,7 +184,7 @@ window.DADOS = {
       "nome": "Pamela",
       "apelido": "Sociologia",
       "frase": "Uma frase sobre a pessoa.",
-      "foto": ""
+      "foto": "img/enviados/foto-mxq2fyh1idym1.jpg"
     }
   ],
   "turma": [
