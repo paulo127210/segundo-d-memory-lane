@@ -135,7 +135,7 @@ window.DADOS = {
       "nome": "Gladisson",
       "apelido": "História",
       "frase": "Uma frase sobre a pessoa.",
-      "foto": ""
+      "foto": "img/enviados/foto-mxq0b4ogdqw16.jpg"
     },
     {
       "id": "pmxixlj6bbay8",
